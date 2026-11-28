@@ -1,4 +1,4 @@
-# 禁忌魔法重生 / Forbidden Magic Reborn
+# 禁忌魔法:涅槃重生 / Forbidden Magic Reborn
 
 ![Forge](https://img.shields.io/badge/Forge-1.12.2--14.23.5.2860-blue) ![License](https://img.shields.io/badge/License-WTFPL-green) ![MC](https://img.shields.io/badge/Minecraft-1.12.2-red)
 
