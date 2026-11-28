@@ -281,10 +281,6 @@ enchantment.forbiddenmagicreborn.voidtouched=Voidtouched
 enchantment.forbiddenmagicreborn.impact=Impact
 enchantment.forbiddenmagicreborn.wrath=Wrath
 
-# FOREVA's wand enchantments: its own lang ships no keys for these
-enchantment.frugal=Frugal
-enchantment.potency=Potency
-enchantment.wand_fortune=Wand Fortune
 
 # FM wand rods (FOREVA lang has no keys for these)
 item.Wand.tainted.rod=Tainted

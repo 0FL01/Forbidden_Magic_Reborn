@@ -283,10 +283,6 @@ enchantment.forbiddenmagicreborn.voidtouched=虚空之触
 enchantment.forbiddenmagicreborn.impact=冲击
 enchantment.forbiddenmagicreborn.wrath=暴怒
 
-# FOREVA 法杖附魔：本体 lang 缺失这三个键
-enchantment.frugal=节俭
-enchantment.potency=潜能
-enchantment.wand_fortune=法杖好运
 
 # FM 杖杆（FOREVA 本体 lang 缺失）
 item.Wand.tainted.rod=腐化
