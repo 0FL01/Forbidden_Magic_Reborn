@@ -1,5 +1,8 @@
 # build outputs
-build/
+build/*
+!build/libs/
+build/libs/*
+!build/libs/ForbiddenMagicReborn-1.0.0.jar
 .gradle/
 out/
 run/
