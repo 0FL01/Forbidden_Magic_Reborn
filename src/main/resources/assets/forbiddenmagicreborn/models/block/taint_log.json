@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "forbiddenmagicreborn:blocks/taint_log_side",
+    "down": "forbiddenmagicreborn:blocks/taint_log_bottom",
+    "up": "forbiddenmagicreborn:blocks/taint_log_bottom",
+    "north": "forbiddenmagicreborn:blocks/taint_log_side",
+    "south": "forbiddenmagicreborn:blocks/taint_log_side",
+    "east": "forbiddenmagicreborn:blocks/taint_log_side",
+    "west": "forbiddenmagicreborn:blocks/taint_log_side"
+  }
+}

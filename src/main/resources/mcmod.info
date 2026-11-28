@@ -1,0 +1,16 @@
+[
+{
+  "modid": "forbiddenmagicreborn",
+  "name": "Forbidden Magic: Reborn",
+  "description": "A Thaumcraft 4 addon about the seven deadly sins. Port of the 1.7.10 Forbidden Magic concept to Minecraft 1.12.2 on top of the Thaumcraft 4.2 FOREVA port.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Reborn"],
+  "credits": "Concept and original design: SpitefulFox (WTFPL). Thaumcraft: Azanor. 1.12.2 port: 0FL01.",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": ["thaumcraft"]
+}
+]

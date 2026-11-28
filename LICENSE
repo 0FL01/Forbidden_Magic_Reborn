@@ -1,0 +1,49 @@
+Forbidden Magic: Reborn
+=======================
+
+This addon is a from-scratch reimplementation of gameplay concepts from
+"Forbidden Magic" by SpitefulFox (https://github.com/SpitefulFox/ForbiddenMagic),
+which is distributed under the WTFPL. Because the WTFPL imposes no conditions,
+this work is distributed under the same terms.
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+                    Version 2, December 2004
+
+ Copyright (C) 2004 Sam Hocevar <sam@hocevar.net>
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed.
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+
+--------------------------------------------------------------------------
+Credits
+
+Original concept, design and the Forbidden Magic mod: SpitefulFox.
+Thaumcraft and its API: Azanor.
+Thaumcraft 4.2.3.5 -> 1.12.2 port used as the host mod: 0FL01 (FOREVA).
+
+This project reuses no Java source files from Forbidden Magic. All classes
+here were written against the Thaumcraft API surface exposed by the FOREVA
+port. Gameplay parameters (aspect colours, shard tiers, rod capacities,
+research layout) are intentionally kept close to the original so that the two
+mods feel the same to a player.
+
+Art assets
+----------
+All textures under src/main/resources/assets/forbiddenmagicreborn/textures/
+(items, blocks, aspects, models, misc) are taken from SpitefulFox's
+Forbidden Magic repository:
+
+  https://github.com/SpitefulFox/ForbiddenMagic
+  src/main/resources/assets/forbidden/textures/**
+
+That project is distributed under the WTFPL, which imposes no conditions on
+copying or redistribution, so they are redistributed here under the same
+terms. Four of them (wrath/pride/taint shard, tainted blood shard) were
+vertical animation strips in 1.7.10 format and have been cropped to their
+first 16x16 frame for the 1.12.2 item model pipeline.

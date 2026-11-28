@@ -1,0 +1,294 @@
+# 创造模式标签页
+itemGroup.forbiddenmagicreborn=禁忌魔法：重生
+itemGroup.forbiddenmagicreborn.mob_crystal=留影水晶
+
+# 物品
+item.forbiddenmagicreborn.deadly_shard.0.name=暴怒碎片
+item.forbiddenmagicreborn.deadly_shard.1.name=妒忌碎片
+item.forbiddenmagicreborn.deadly_shard.2.name=腐化碎片
+item.forbiddenmagicreborn.deadly_shard.3.name=傲慢碎片
+item.forbiddenmagicreborn.deadly_shard.4.name=欲望碎片
+item.forbiddenmagicreborn.deadly_shard.5.name=怠惰碎片
+item.forbiddenmagicreborn.deadly_shard.6.name=贪婪碎片
+item.forbiddenmagicreborn.gluttony_shard.name=饕餮碎片
+item.forbiddenmagicreborn.resource.0.name=绿宝石碎片
+item.forbiddenmagicreborn.resource.1.name=暗影墨水
+item.forbiddenmagicreborn.resource.2.name=腐血碎片
+item.forbiddenmagicreborn.wand_core.0.name=腐化杖柄
+item.forbiddenmagicreborn.wand_core.1.name=炼狱杖柄
+item.forbiddenmagicreborn.wand_core.2.name=渎神杖柄
+item.forbiddenmagicreborn.blink_focus.name=法杖核心:闪烁
+item.forbiddenmagicreborn.mob_crystal.name=留影水晶
+item.forbiddenmagicreborn.mob_crystal.blank.name=空白留影水晶
+item.forbiddenmagicreborn.mob_crystal.filled.name=留影水晶（%s）
+item.forbiddenmagicreborn.taint_fruit.name=腐化果实
+item.forbiddenmagicreborn.taint_coal.name=六重煤炭
+item.forbiddenmagicreborn.taint_shovel.name=净化铲
+item.forbiddenmagicreborn.taint_pickaxe.name=畸变镐
+item.forbiddenmagicreborn.morph_pickaxe.name=避役镐
+item.forbiddenmagicreborn.morph_shovel.name=避役铲
+item.forbiddenmagicreborn.morph_axe.name=避役斧
+item.forbiddenmagicreborn.morph_sword.name=避役剑
+item.forbiddenmagicreborn.skull_axe.name=啄颅斧
+item.forbiddenmagicreborn.diabolist_fork.name=妖魔之叉
+item.forbiddenmagicreborn.riding_crop.name=马鞭
+item.forbiddenmagicreborn.crystalwell.name=水晶笔与墨
+item.forbiddenmagicreborn.primewell.name=元始笔与墨
+item.forbiddenmagicreborn.ring_nutrition.name=滋养指环
+
+# 方块
+tile.forbiddenmagicreborn.wrath_cage.name=暴怒之笼
+tile.forbiddenmagicreborn.arcane_cake.name=奥法蛋糕
+tile.forbiddenmagicreborn.star_block.name=下界之星方块
+tile.forbiddenmagicreborn.taint_log.name=腐化木头
+tile.forbiddenmagicreborn.taint_planks.name=腐化木板
+tile.forbiddenmagicreborn.taint_leaves.name=腐化树叶
+tile.forbiddenmagicreborn.taint_sapling.name=腐化树苗
+tile.forbiddenmagicreborn.taint_stone.name=腐化石头
+tile.forbiddenmagicreborn.taint_stone_brick.name=腐化石砖
+tile.forbiddenmagicreborn.rose_bush.name=暗影玫瑰丛
+tile.forbiddenmagicreborn.ink_flower.name=暗影玫瑰
+
+# 要素（tc.aspect.* 在神秘时代里是描述别名，显示名固定为 tag 首字母大写）
+tc.aspect.infernus=下界,恶魔,地狱火
+tc.aspect.ira=暴怒,恼怒,怒火
+tc.aspect.invidia=妒忌,嫉妒,不安
+tc.aspect.superbia=傲慢,自大,轻蔑
+tc.aspect.gula=饕餮,挥霍,放纵
+tc.aspect.desidia=怠惰,懒散,拖延
+tc.aspect.luxuria=欲望,欲念,无度
+
+# 研究分类
+tc.research_category.FORBIDDEN=伪经
+
+# 研究条目
+tc.research_name.NETHERSHARDS=下界碎片
+tc.research_text.NETHERSHARDS=下界总会留下些什么。七宗罪，七种碎片。
+tc.research_name.HELLFIRE=地狱火领主
+tc.research_text.HELLFIRE=记得自己来自何处的火焰。
+tc.research_name.ROD_infernal=炼狱杖柄
+tc.research_text.ROD_infernal=以炼狱为食的法杖。
+tc.research_name.ROD_tainted=腐化杖柄
+tc.research_text.ROD_tainted=它从腐化中汲取，并且索求更多。
+tc.research_name.WRATHCAGE=暴怒之笼
+tc.research_text.WRATHCAGE=关押不愿死去的灵魂。
+tc.research_name.GLUTTONY=饕餮碎片
+tc.research_text.GLUTTONY=饥饿拥有了形状。
+
+# 研究页面
+forbiddenmagicreborn.research_page.NETHERSHARDS.1=击杀下界生物时有几率掉落碎片。不同生物偏向不同罪孽：僵尸猪人携带暴怒，恶魂携带傲慢，岩浆怪携带饕餮。
+forbiddenmagicreborn.research_page.NETHERSHARDS.2=每一种罪孽都有自己的碎片。贪婪是唯一在主世界也能自然获取的。
+forbiddenmagicreborn.research_page.HELLFIRE.1=靠近炼狱要素的来源，能让你学会不惧火焰。
+forbiddenmagicreborn.research_page.ROD_INFERNAL.1=将腐血碎片注入杖柄，可以得到一柄自我恢复的法杖。在下界它补充全部源质要素，在其他维度只补充火焰。
+forbiddenmagicreborn.research_page.ROD_INFERNAL.2=它还能让持有者不惧燃烧，并驱逐凋零。
+forbiddenmagicreborn.research_page.ROD_TAINTED.1=站在腐化之地时，腐化杖柄会缓慢积累混沌要素。
+forbiddenmagicreborn.research_page.WRATHCAGE.1=用腐血碎片注魔铁笼，它便能关押被束缚的灵魂。
+forbiddenmagicreborn.research_page.WRATHCAGE.2=手持留影水晶右击可绑定物种。此后笼子会持续生成该生物，直到水晶耗尽。空手潜行右击可取回水晶。
+forbiddenmagicreborn.research_page.GLUTTONY.1=饥饿也是一种虚空。在坩埚中分解贪婪碎片，会得到饕餮碎片。
+
+tooltip.collar.owner=主人：
+message.collar.alreadywearing=%s 已经戴着护符了。
+message.collar.placescollar=%s 把项圈扣在了你的脖子上。
+message.collar.youplacecollar=你把项圈扣在了 %s 的脖子上。
+
+# 聊天提示
+chat.forbiddenmagicreborn.wrathcage.aspect=暴怒之笼当前要素：%s
+chat.forbiddenmagicreborn.wrathcage.no_essentia=暴怒之笼缺少要素：%s
+chat.forbiddenmagicreborn.wrathcage.occupied=暴怒之笼内已有留影水晶
+chat.forbiddenmagicreborn.wrathcage.unsupported=这块留影水晶没有记录生物
+chat.forbiddenmagicreborn.wrathcage.no_space=暴怒之笼周围 3×3 空间需保持空旷（只允许红石元件）
+chat.forbiddenmagicreborn.wrathcage.need_signal=暴怒之笼需要红石信号才能工作
+chat.forbiddenmagicreborn.wrathcage.paused=暴怒之笼被红石信号暂停
+
+# 碎片简介
+tooltip.forbiddenmagicreborn.shard.wrath=七宗罪碎片之一，凝聚着暴怒要素。下界敌对生物被击杀时掉落，武器攻击力越高、锋利与亡灵杀手等级越高，掉落率越高。
+tooltip.forbiddenmagicreborn.shard.envy=又名妒忌碎片，内含嫉妒要素，多用于注魔与炼金。击杀下界的僵尸猪人有几率获得。
+tooltip.forbiddenmagicreborn.shard.taint=凝聚着污染要素的碎片，是少见的含污染要素物品，多用于合成、注魔与炼金。用净化铲挖掘腐化泥土、腐化草丛等腐化方块时有几率获得。
+tooltip.forbiddenmagicreborn.shard.pride=凝聚着人类傲慢精神的碎片，可用于炼金、合成与注魔。下界有 BOSS 被击杀时掉落。
+tooltip.forbiddenmagicreborn.shard.lust=七宗罪碎片之一，是少有的含欲望要素的物品，多用于炼金。在下界用马鞭抽打生物时有几率获得，无需杀死。
+tooltip.forbiddenmagicreborn.shard.sloth=凝聚着人类怠倦精神的碎片，可用于炼金、合成与注魔。下界的怪物被玩家以外的方式杀死时掉落（例如摔死）。
+tooltip.forbiddenmagicreborn.shard.greed=七宗罪碎片之一，由贪婪要素凝聚而成。用带时运附魔的镐子挖下界石英，或用带抢夺附魔的武器击杀下界敌对生物时有几率获得。
+tooltip.forbiddenmagicreborn.shard.gluttony=七宗罪碎片之一，内含饕餮要素，可直接食用并恢复 1 点饥饿值。在下界吃饱后再进食时有几率获得。
+
+# 苦痛项圈与笔与墨
+item.forbiddenmagicreborn.collar_pain.name=苦痛项圈
+tooltip.forbiddenmagicreborn.collar.line=%s：%s / %s vis
+tooltip.forbiddenmagicreborn.collar.hint=受到伤害时储存魔力，并优先补给背包中的法杖与法杖类装备
+tooltip.forbiddenmagicreborn.primewell.endless=墨水永不耗尽
+chat.forbiddenmagicreborn.crystalwell.drained=水晶碎裂，知识点已汇入你的研究
+
+# 法杖核心升级
+forbiddenmagicreborn.upgrade.hellfire.name=地狱火
+forbiddenmagicreborn.upgrade.hellfire.text=传送落点会腾起烈焰，灼烧附近的生物
+forbiddenmagicreborn.upgrade.pandemonium.name=尘嚣
+forbiddenmagicreborn.upgrade.pandemonium.text=把落点附近的敌人送回你原本站立的位置
+
+# 黑暗附魔
+enchantment.forbiddenmagicreborn.consuming.name=挥霍
+enchantment.forbiddenmagicreborn.consuming.desc=垃圾处理
+enchantment.forbiddenmagicreborn.cluster.name=炽心
+enchantment.forbiddenmagicreborn.cluster.desc=核心之避役
+enchantment.forbiddenmagicreborn.educational.name=教育
+enchantment.forbiddenmagicreborn.educational.desc=你会学到的！
+enchantment.forbiddenmagicreborn.corrupting.name=堕落
+enchantment.forbiddenmagicreborn.corrupting.desc=对碎片的坏影响
+enchantment.forbiddenmagicreborn.greedy.name=剥削
+enchantment.forbiddenmagicreborn.greedy.desc=无控的附魔
+enchantment.forbiddenmagicreborn.voidtouched.name=虚空之触
+enchantment.forbiddenmagicreborn.voidtouched.desc=外域之色彩
+enchantment.forbiddenmagicreborn.impact.name=冲击
+enchantment.forbiddenmagicreborn.impact.desc=有一天墙壁轰然倒塌。
+enchantment.forbiddenmagicreborn.wrath.name=暴怒
+enchantment.forbiddenmagicreborn.wrath.desc=当一切都变得棘手如钉子，那你只需要一柄更沉的锤子
+
+# 杖杆 / 杖端名称
+item.Wand.neutronium.rod=宇宙中子
+item.Wand.orichalcum.cap=镶嵌奥利哈康杖端
+
+# 植物魔法联动杖部件
+item.forbiddenmagicreborn.resource.3.name=魔钢粒
+item.forbiddenmagicreborn.resource.4.name=元素钢粒
+item.forbiddenmagicreborn.wand_core.3.name=活木杖柄
+item.forbiddenmagicreborn.wand_core.4.name=休眠活木杖柄
+item.forbiddenmagicreborn.wand_core.5.name=梦之木杖柄
+item.forbiddenmagicreborn.wand_core.6.name=休眠梦之木杖柄
+item.forbiddenmagicreborn.wand_core.7.name=梦之木杖芯
+item.forbiddenmagicreborn.wand_cap.0.name=泰拉钢杖端
+item.forbiddenmagicreborn.wand_cap.1.name=魔钢杖端
+item.forbiddenmagicreborn.wand_cap.2.name=惰性魔钢杖端
+item.forbiddenmagicreborn.wand_cap.3.name=元素钢杖端
+item.forbiddenmagicreborn.wand_cap.4.name=惰性元素钢杖端
+item.Wand.livingwood.rod=活木
+item.Wand.dreamwood.rod=梦之木
+item.Wand.manasteel.cap=魔钢缠绕
+item.Wand.elementium.cap=元素钢亲吻
+item.Wand.terrasteel.cap=泰拉钢缠绕
+forbiddenmagicreborn.research_page.BOTANY.1=疯狂的炼金术师们说，花朵是宇宙创生时吟唱的通用语言。<BR><BR>不论真假，植物学家们已经找到了驾驭花朵与草木之能的途径，以此完成伟大的魔法伟业。有些神秘使或许会嘲笑这种“乡巴佬把戏”，但沉睡在大地之下的力量，足以献给愿意采集它的人。
+forbiddenmagicreborn.research_page.ROD_LIVINGWOOD.1=活木拥有操控魔力的奇妙能力。与正确的试剂结合后，它甚至能将魔力（Mana）转化为Vis。<BR><BR>活木法杖会快速从你物品栏的储魔物品中汲取魔力为自身充能。<BR><BR>不幸的是，注魔过程会烧灼活木。注魔之后，杖柄需要在魔力池中重新充能才能再次苏醒。
+forbiddenmagicreborn.research_page.CAP_MANASTEEL.1=魔钢在魔力操控方面拥有非常实用的特性。制成杖端后，它提供10%的Vis减免。如果与能消耗魔力的法杖搭配，它还会让魔力转化过程更加高效。<BR><BR>惰性魔钢杖端必须放入魔力池充能后才能用于制作法杖。
+forbiddenmagicreborn.research_page.ROD_DREAMWOOD_STAFF.1=活木是有用的材料，但它似乎承受不住制作法杖所需的奥术能量。精灵们的梦之木看起来却能胜任。<BR><BR>梦之木法杖的Vis容量远超同级的法杖，并且使用法杖核心时能施加更强的力量。<BR><BR>与活木一样，梦之木杖柄必须在魔力池中注魔才能完全苏醒。
+forbiddenmagicreborn.research_page.CAP_ELEMENTIUM.1=精灵世界阿尔海姆沉浸于魔力之中，元素钢也不例外。制成杖端并用合适的材料处理后，元素钢杖端拥有卓越的Vis导流能力。与使用魔力的法杖或法杖搭配时，它们还会降低魔力转化率。<BR><BR>元素钢那漂亮的粉红色只是锦上添花而已。
+forbiddenmagicreborn.research_page.CAP_TERRASTEEL.1=甜在春日，这是一个可怕的想法。你当时在想什么？<BR><BR>泰拉钢的过饱和法力赋予它许多与土地相同的特质：强度、耐久、密度，还有……对能量的极端抗性。泰拉钢完全无法传导Vis，大部分Vis只会无害地消散在它上面，而不是从法杖中聚焦而出。<BR><BR>显然，把所有材料都做成杖端并不是一个好主意。
+
+# 植物魔法神秘花
+tile.botania:flower.whisperweed.name=细语草
+tile.botania:flower.whisperweed.reference=比万物之图书馆知道得还多
+tile.botania:flower.euclidaisy.name=欧氏菊
+tile.botania:flower.euclidaisy.reference=它可不会玩燃烧折刀。
+tile.botania:flower.tainthistle.name=腐化蓟
+tile.botania:flower.tainthistle.reference=比精灵藤还要缠人
+forbiddenmagicreborn.research_page.WHISPERWEED.1=忙碌的神秘使可没空满世界乱跑做研究。为了省下拆几百块圆石的工夫，你创造了一种与宇宙超自然之流相通的花。细语草是一种会消耗魔力、把奥术知识的只言片语低声送入附近任何人耳中的魔法植物。<BR><BR>不过，长时间暴露于它那超自然的呢喃，也许会对你的精神造成负面影响……
+forbiddenmagicreborn.research_page.EUCLIDAISY.1=天域之华是非常稀有且有用的灵气（Auram）要素来源。可惜的是，它们非常难得：灵吸怪并不常见，而任何有自尊的神秘使都不愿意俯身去砸开一个源质节点。<BR><BR>通过将神秘学与“乡下把戏”结合，你创造了一种能撕开现实织物、用魔力撕开小小裂口的花。这个裂口不够稳定，无法凝聚成节点，但它存在的时间足够吐出一缕缥缈的天域之华。向花朵施加红石信号可使其停止。
+forbiddenmagicreborn.research_page.TAINTHISTLE.1=当你指尖尽是无穷奥术之力时，像擦拭实验室地板上的咒波粘浆这种小事似乎有失身份。<BR><BR>幸运的是，你如今有一位替你打扫的帮手。腐化蓟会吸走附近所有咒波粘浆与咒波气体，并将其转化为魔力。
+# staff.obj 不再覆盖：保留 FOREVA 原生三态——法杖 / 权杖 / 手杖。
+# 宇宙中子的权杖形态由独立的 wand_cosmic_sceptre 物品提供（NBT sceptre=1）。
+
+# 原作研究条目（ForbiddenResearch 移植）
+tc.research_name.CRYSTALWELL=水晶书写工具
+tc.research_text.CRYSTALWELL=奥术研究资助
+tc.research_name.PRIMEWELL=元始书写工具
+tc.research_text.PRIMEWELL=吹嘘的资本
+tc.research_name.TRANSEMERALD=绿宝石嬗变
+tc.research_text.TRANSEMERALD=把贵重物变成绿宝石
+tc.research_name.BLACKFLOWER=暗影玫瑰
+tc.research_text.BLACKFLOWER=拯救鱿鱼！
+tc.research_name.RIDINGCROP=马鞭
+tc.research_text.RIDINGCROP=以痛促勤
+tc.research_name.SCHOOLS=魔法学派
+tc.research_text.SCHOOLS=通往力量的路不止一条……
+tc.research_name.CONSUMING=附魔：挥霍
+tc.research_text.CONSUMING=垃圾分类
+tc.research_name.EDUCATIONAL=附魔：教育
+tc.research_text.EDUCATIONAL=活到老学到老！
+tc.research_name.ROD_profane=亵渎法杖
+tc.research_text.ROD_profane=在虚线上签字
+tc.research_name.SKULLAXE=啄颅斧
+tc.research_text.SKULLAXE=把他们的头砍下来！
+tc.research_name.RINGFOOD=滋养指环
+tc.research_text.RINGFOOD=芝士泡芙能防坏血病，对吧？
+tc.research_name.ARCANECAKE=奥法蛋糕
+tc.research_text.ARCANECAKE=让他们吃蛋糕吧。
+tc.research_name.FOCUSBLINK=法杖核心：闪烁
+tc.research_text.FOCUSBLINK=比笨蛋末影珍珠好用
+tc.research_name.MORPHTOOLS=避役工具
+tc.research_text.MORPHTOOLS=这就是个附魔的事儿……
+tc.research_name.WRATH=附魔：暴怒
+tc.research_text.WRATH=当所有问题都是钉子，你只想要一把更大的锤子。
+tc.research_name.GREEDY=附魔：剥削
+tc.research_text.GREEDY=不受监管的附魔
+tc.research_name.CORRUPTING=附魔：堕落
+tc.research_text.CORRUPTING=对碎石的坏影响
+tc.research_name.CLUSTER=附魔：炽心
+tc.research_text.CLUSTER=核心中的避役
+tc.research_name.IMPACT=附魔：冲击
+tc.research_text.IMPACT=总有一天那堵墙会塌。
+tc.research_name.VOIDTOUCHED=附魔：虚空之触
+tc.research_text.VOIDTOUCHED=来自星空的颜色
+tc.research_name.FORK=妖魔之叉
+tc.research_text.FORK=奥术调试工具
+tc.research_name.TAINTPICK=畸变镐
+tc.research_text.TAINTPICK=黑曜石粉碎者
+tc.research_name.TAINTTREE=腐化之树
+tc.research_text.TAINTTREE=污秽之根结出恶心之果
+tc.research_name.TAINTSTONE=腐化石
+tc.research_text.TAINTSTONE=腐化石永不褪色
+tc.research_name.NETHERSHARDS=下界碎片
+tc.research_text.NETHERSHARDS=目标：惹是生非。
+tc.research_name.WRATHCAGE=暴怒之笼
+tc.research_text.WRATHCAGE=永无止境的战斗
+forbiddenmagicreborn.research_page.NETHERSHARDS.3=有些罪孽太过浓烈，连下界本身都拒绝保存。这七种碎片承载着七宗罪的精华，它们是禁忌魔法的基石，也是通往更黑暗知识的钥匙。
+forbiddenmagicreborn.research_page.ROD_PROFANE.1=有些契约不应该用墨水签订。亵渎杖芯是一根被炼狱之力浸透的杖芯，它不属于任何已知的法杖工艺传统——它属于你敢于签下它的那一刻。
+forbiddenmagicreborn.research_page.RINGFOOD.1=为什么要浪费宝贵的施法时间进食？滋养指环会在你工作时悄悄喂饱你。健康？那只是个伪命题。
+forbiddenmagicreborn.research_page.ARCANECAKE.1=蛋糕是最棒的！现在它更是魔法的了。奥法蛋糕在放置后会用自身储存的奥术能量缓慢自我修复，每一片都能重新长回来——只要没人把它整个吃光。
+forbiddenmagicreborn.research_page.FOCUSBLINK.1=为什么要把自己扔过墙去？闪烁核心直接把你撕过空间。它的威力足以让你在眨眼之间跨越远超末影珍珠的距离，但它对精神的负担同样是瞬间的。
+forbiddenmagicreborn.research_page.MORPHTOOLS.1=羡慕别人手里那把合适的工具？现在你不用羡慕了。避役工具能在镐、铲、斧、剑四种形态之间随意切换，一副贪婪的眼睛随时盯着下一个形态。
+forbiddenmagicreborn.research_page.FORK.1=你创造了一件用来调教各种炼狱装置的工具。妖魔之叉上的石英尖齿能让它与奥术能量同步。除了调校设备之外，它也是一件称手的武器。更多信息会在你深入研究后陆续出现。
+forbiddenmagicreborn.research_page.FORK.wc=手持空白留影水晶时用妖魔之叉击杀一只兼容生物，水晶就会印刻上那只怪物的种类。之后用印刻水晶右键暴怒之笼，即可把笼子调校到该怪物。用妖魔之叉右键暴怒之笼还可以在燃料之间切换。
+forbiddenmagicreborn.research_page.WRATHCAGE.3=要让暴怒之笼对准特定生物，用印刻水晶右键它。携带空白留影水晶时用妖魔之叉击杀兼容生物即可完成印刻。
+forbiddenmagicreborn.research_page.CRYSTALWELL.1=水晶墨水笔与墨匣的组合，专为神秘的书写工作打造。它比凡俗的书写工具更耐用，写下的每一个字都带着一丝奥术的寒意。
+forbiddenmagicreborn.research_page.PRIMEWELL.1=用元始珍珠制成的书写工具。它是所有书写工具的顶点——毕竟，还有什么工具能比用创世之物造出来的更好？
+forbiddenmagicreborn.research_page.TRANSEMERALD.1=贪婪是最好的炼金术催化剂。在坩埚中对绿宝石施加贪婪与水晶之力，它便会褪去杂质，留下四枚更纯粹的绿宝石碎片。
+forbiddenmagicreborn.research_page.BLACKFLOWER.1=阴影中绽放的花瓣。这种从双重花草中蒸馏出的暗色玫瑰只在最阴暗的角落绽放，它是暗影墨水与腐化魔法的原料。
+forbiddenmagicreborn.research_page.RIDINGCROP.1=鞭策牲畜（或者别的什么）的简单工具。轻描淡写，但有效。
+forbiddenmagicreborn.research_page.SCHOOLS.1=神秘学并不是唯一的力量源泉。花园里的植物学家、大地上的德鲁伊、还有别的什么流派……他们都在用各自的方式驾驭世界。了解你的邻居，能让你成为更好的神秘使。
+forbiddenmagicreborn.research_page.CONSUMING.1=挖掘时最烦什么？那一地没用的圆石和泥土。挥霍附魔会让镐和铲直接吞噬掉那些毫无价值的掉落物——眼不见，心不烦。
+forbiddenmagicreborn.research_page.EDUCATIONAL.1=杀戮也可以是一堂课。教育附魔会把你击杀生物的经验放大数倍——毕竟，死亡是最好的老师。
+forbiddenmagicreborn.research_page.WRATH.1=愤怒是一种可以锻造的材料。暴怒附魔让武器燃烧着纯粹的暴怒要素，每一次挥击都更加沉重、更加致命。
+forbiddenmagicreborn.research_page.GREEDY.1=贫穷是一种可以被剥削的状态。剥削附魔让敌人用生命为你的财富买单：村民与怪物都会掉落绿宝石——至少是一部分。
+forbiddenmagicreborn.research_page.CORRUPTING.1=腐化是会传染的。堕落附魔让挖掘蕴魔石时产出的要素碎片受到下界的影响，有时会直接扭曲成七宗罪碎片。
+forbiddenmagicreborn.research_page.CLUSTER.1=避役工具的核心也会嫉妒。炽心附魔让避役镐把挖到的方块转化为它们更“值得”的掉落物——时运的黑暗表亲。
+forbiddenmagicreborn.research_page.IMPACT.1=有时候一整面墙都需要消失。冲击附魔让避役镐和避役铲以打击面为中心，一次挖掉 3×3 的同类方块。
+forbiddenmagicreborn.research_page.VOIDTOUCHED.1=虚空的注视从未离开。虚空之触附魔让避役工具缓慢自我修复——代价是持械者能感觉到虚空在背上投来的目光。
+forbiddenmagicreborn.research_page.TAINTSHOVEL.1=有时候，清除腐化最简单的办法就是把它连土铲走。用银树和秩序碎片强化神秘铲后，净化铲可以像挖普通泥土一样挖开腐化土地。手持右键即可净化小范围内的咒波粘浆与气体——你再也不用拿圆石清理注魔事故了！
+forbiddenmagicreborn.research_page.TAINTSHOVEL.2=用净化铲挖掘腐化时，被释放的扭曲能量有几率结晶成腐化碎片。与其他腐化物质不同，这种晶体结构让碎片稳定到可以随身携带。
+forbiddenmagicreborn.research_page.TAINTPICK.1=畸变镐是净化铲的黑暗孪生兄弟。它对坚硬的方块情有独钟——尤其是黑曜石。挖掘会释放其中的扭曲能量，把使用者推向腐化的边缘。
+forbiddenmagicreborn.research_page.TAINTTREE.1=咒波之根结出恶心的果实。腐化树苗在坩埚中从普通树苗蜕变而来，它长出的腐化木头可以烧成六倍煤——如果你敢用它生火的话。
+forbiddenmagicreborn.research_page.TAINTSTONE.1=腐化甚至侵蚀了石头本身。9 块石头围绕一份腐化产物，就能合成出腐化石——奥术工作台会替你完成这场堕落。
+
+# 补漏研究条目（第二轮）
+tc.research_name.SUBCOLLAR=苦痛项圈
+tc.research_text.SUBCOLLAR=痛苦与魔力
+tc.research_name.TAINTSHOVEL=净化铲
+tc.research_text.TAINTSHOVEL=如热刀切过恶心的黄油
+forbiddenmagicreborn.research_page.SKULLAXE.1=有些怪物真的让你血压飙升。骷髅！永远在那咔哒作响拿你当靶子。还有苦力怕！它们鬼鬼祟祟地四处游荡，把东西炸上天好像那是它们的地盘！你真想把它们那颗得意的脑袋砍下来插在矛尖上。<BR><BR>幸运的是，你发现了一件恰好能干这事的东西。啄颅斧有几率斩下被它击杀怪物的头颅。说不定对其他人类也有效！不幸的是，注魔过程让这把斧子嗜血到砍不动无聊的植物。
+forbiddenmagicreborn.research_page.SUBCOLLAR.1=有时候，人们就是想受点伤。尤其是有好处的时候……<BR><BR>苦痛项圈拥有魔力护身符的全部功能，还附带一项额外福利：每当你受到伤害时它都会产生Vis。你伤得越重，它产生的Vis就越多。
+
+# 附魔名称（1.12.2 查找键不带 .name）
+enchantment.forbiddenmagicreborn.consuming=挥霍
+enchantment.forbiddenmagicreborn.cluster=炽心
+enchantment.forbiddenmagicreborn.educational=教育
+enchantment.forbiddenmagicreborn.corrupting=堕落
+enchantment.forbiddenmagicreborn.greedy=剥削
+enchantment.forbiddenmagicreborn.voidtouched=虚空之触
+enchantment.forbiddenmagicreborn.impact=冲击
+enchantment.forbiddenmagicreborn.wrath=暴怒
+
+# FOREVA 法杖附魔：本体 lang 缺失这三个键
+enchantment.frugal=节俭
+enchantment.potency=潜能
+enchantment.wand_fortune=法杖好运
+
+# FM 杖杆（FOREVA 本体 lang 缺失）
+item.Wand.tainted.rod=腐化
+item.Wand.infernal.rod=炼狱
+item.Wand.profane.rod=亵渎

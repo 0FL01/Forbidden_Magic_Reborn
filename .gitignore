@@ -1,0 +1,20 @@
+# build outputs
+build/
+.gradle/
+out/
+run/
+
+# local logs
+*.log
+
+# third-party jars (compile-only; see README)
+libs/*
+!libs/baubles-stub.jar
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

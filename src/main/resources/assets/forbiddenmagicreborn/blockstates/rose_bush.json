@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "forbiddenmagicreborn:rose_bush_lower"
+    },
+    "half=upper": {
+      "model": "forbiddenmagicreborn:rose_bush_upper"
+    }
+  }
+}

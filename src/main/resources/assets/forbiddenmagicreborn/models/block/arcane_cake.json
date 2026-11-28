@@ -1,0 +1,9 @@
+{
+  "parent": "block/cake_uneaten",
+  "textures": {
+    "particle": "forbiddenmagicreborn:blocks/cake_side",
+    "bottom": "forbiddenmagicreborn:blocks/cake_bottom",
+    "top": "forbiddenmagicreborn:blocks/cake_top",
+    "side": "forbiddenmagicreborn:blocks/cake_side"
+  }
+}

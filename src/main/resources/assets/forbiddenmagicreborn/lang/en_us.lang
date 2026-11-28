@@ -1,0 +1,292 @@
+# Creative tab
+itemGroup.forbiddenmagicreborn=Forbidden Magic: Reborn
+itemGroup.forbiddenmagicreborn.mob_crystal=Imprinting Crystals
+
+# Items
+item.forbiddenmagicreborn.deadly_shard.0.name=Wrath Shard
+item.forbiddenmagicreborn.deadly_shard.1.name=Envy Shard
+item.forbiddenmagicreborn.deadly_shard.2.name=Taint Shard
+item.forbiddenmagicreborn.deadly_shard.3.name=Pride Shard
+item.forbiddenmagicreborn.deadly_shard.4.name=Lust Shard
+item.forbiddenmagicreborn.deadly_shard.5.name=Sloth Shard
+item.forbiddenmagicreborn.deadly_shard.6.name=Greed Shard
+item.forbiddenmagicreborn.gluttony_shard.name=Gluttony Shard
+item.forbiddenmagicreborn.resource.0.name=Emerald Fragment
+item.forbiddenmagicreborn.resource.1.name=Shadow Ink
+item.forbiddenmagicreborn.resource.2.name=Tainted Blood Shard
+item.forbiddenmagicreborn.wand_core.0.name=Tainted Rod
+item.forbiddenmagicreborn.wand_core.1.name=Infernal Rod
+item.forbiddenmagicreborn.wand_core.2.name=Profane Rod
+item.forbiddenmagicreborn.blink_focus.name=Focus: Blink
+item.forbiddenmagicreborn.mob_crystal.name=Imprinting Crystal
+item.forbiddenmagicreborn.mob_crystal.blank.name=Blank Imprinting Crystal
+item.forbiddenmagicreborn.mob_crystal.filled.name=Imprinting Crystal (%s)
+item.forbiddenmagicreborn.taint_fruit.name=Taint Fruit
+item.forbiddenmagicreborn.taint_coal.name=Sixfold Coal
+item.forbiddenmagicreborn.taint_shovel.name=Purifying Shovel
+item.forbiddenmagicreborn.taint_pickaxe.name=Distorted Pickaxe
+item.forbiddenmagicreborn.morph_pickaxe.name=Chameleon Pickaxe
+item.forbiddenmagicreborn.morph_shovel.name=Chameleon Shovel
+item.forbiddenmagicreborn.morph_axe.name=Chameleon Axe
+item.forbiddenmagicreborn.morph_sword.name=Chameleon Sword
+item.forbiddenmagicreborn.skull_axe.name=Skull Axe
+item.forbiddenmagicreborn.diabolist_fork.name=Diabolist Fork
+item.forbiddenmagicreborn.riding_crop.name=Riding Crop
+item.forbiddenmagicreborn.crystalwell.name=Crystal Scribing Tools
+item.forbiddenmagicreborn.primewell.name=Primal Scribing Tools
+item.forbiddenmagicreborn.ring_nutrition.name=Ring of Nutrition
+
+# Blocks
+tile.forbiddenmagicreborn.wrath_cage.name=Wrath Cage
+tile.forbiddenmagicreborn.arcane_cake.name=Arcane Cake
+tile.forbiddenmagicreborn.star_block.name=Block of Nether Star
+tile.forbiddenmagicreborn.taint_log.name=Tainted Wood
+tile.forbiddenmagicreborn.taint_planks.name=Tainted Planks
+tile.forbiddenmagicreborn.taint_leaves.name=Tainted Leaves
+tile.forbiddenmagicreborn.taint_sapling.name=Tainted Sapling
+tile.forbiddenmagicreborn.taint_stone.name=Tainted Stone
+tile.forbiddenmagicreborn.taint_stone_brick.name=Tainted Stone Bricks
+tile.forbiddenmagicreborn.rose_bush.name=Umbral Rose Bush
+tile.forbiddenmagicreborn.ink_flower.name=Umbral Rose
+
+# Aspects (tc.aspect.* holds the alias list; the display name is the capitalised tag)
+tc.aspect.infernus=The Nether, Demons, Hellfire
+tc.aspect.ira=Wrath, Anger, Rage
+tc.aspect.invidia=Envy, Jealousy, Insecurity
+tc.aspect.superbia=Pride, Arrogance, Disdain
+tc.aspect.gula=Gluttony, Consumption, Indulgence
+tc.aspect.desidia=Sloth, Laziness, Procrastination
+tc.aspect.luxuria=Lust, Desire, Excess
+
+# Research category
+tc.research_category.FORBIDDEN=Apocrypha
+
+# Research entries
+tc.research_name.NETHERSHARDS=Nether Shards
+tc.research_text.NETHERSHARDS=The Nether leaves fragments behind. Seven sins, seven shards.
+tc.research_name.HELLFIRE=Hellfire Lord
+tc.research_text.HELLFIRE=Fire that remembers where it came from.
+tc.research_name.ROD_infernal=Infernal Rod
+tc.research_text.ROD_infernal=A wand that feeds on the Nether.
+tc.research_name.ROD_tainted=Tainted Rod
+tc.research_text.ROD_tainted=It drinks from the taint and asks for more.
+tc.research_name.WRATHCAGE=Wrath Cage
+tc.research_text.WRATHCAGE=A cage for a soul that refuses to stay dead.
+tc.research_name.GLUTTONY=Gluttony Shard
+tc.research_text.GLUTTONY=Hunger given shape.
+
+# Research pages
+forbiddenmagicreborn.research_page.NETHERSHARDS.1=Nether mobs occasionally drop a shard when killed. Each species favours one sin: pigmen carry wrath, ghasts carry pride, magma cubes carry gluttony.
+forbiddenmagicreborn.research_page.NETHERSHARDS.2=Every sin has its own shard. Greed is the only one that also occurs naturally in the overworld.
+forbiddenmagicreborn.research_page.HELLFIRE.1=Standing near a source of Infernus essence teaches you to handle fire without flinching.
+forbiddenmagicreborn.research_page.ROD_INFERNAL.1=Binding a tainted blood shard into a rod produces a wand that refills itself. In the Nether it restores all primal vis; anywhere else, only fire.
+forbiddenmagicreborn.research_page.ROD_INFERNAL.2=The rod also keeps its holder from burning and shrugs off wither.
+forbiddenmagicreborn.research_page.ROD_TAINTED.1=A tainted rod slowly gathers entropy vis while you stand in corrupted land.
+forbiddenmagicreborn.research_page.WRATHCAGE.1=Infuse an iron cage with a tainted blood shard and it will hold a bound soul.
+forbiddenmagicreborn.research_page.WRATHCAGE.2=Right-click with an imprinted crystal to bind a species. The cage then spawns that creature until the crystal is spent. Sneak-right-click with an empty hand to retrieve it.
+forbiddenmagicreborn.research_page.GLUTTONY.1=Hunger is a kind of void. A shard of greed, split in a crucible, yields gluttony instead.
+
+tooltip.collar.owner=Owner:
+message.collar.alreadywearing=%s is already wearing an amulet.
+message.collar.placescollar=%s buckled a collar around your neck.
+message.collar.youplacecollar=You buckle the collar around %s's neck.
+
+# Chat
+chat.forbiddenmagicreborn.wrathcage.aspect=Wrath cage essentia: %s
+chat.forbiddenmagicreborn.wrathcage.no_essentia=Wrath cage is out of %s
+chat.forbiddenmagicreborn.wrathcage.occupied=The wrath cage already holds a crystal
+chat.forbiddenmagicreborn.wrathcage.unsupported=That crystal has no species imprinted
+chat.forbiddenmagicreborn.wrathcage.no_space=Keep the 3x3 pocket around the wrath cage clear (redstone parts allowed)
+chat.forbiddenmagicreborn.wrathcage.need_signal=The wrath cage needs a redstone signal
+chat.forbiddenmagicreborn.wrathcage.paused=The wrath cage is paused by redstone
+
+# Shard tooltips
+tooltip.forbiddenmagicreborn.shard.wrath=One of the seven deadly shards, holding the Wrath aspect. Drops from hostile Nether mobs; stronger weapons and higher Sharpness or Smite improve the odds.
+tooltip.forbiddenmagicreborn.shard.envy=Holds the Envy aspect. Sometimes dropped by zombie pigmen killed in the Nether.
+tooltip.forbiddenmagicreborn.shard.taint=Holds the Taint aspect. Dig tainted soil and fibres with the purifying shovel for a chance at one.
+tooltip.forbiddenmagicreborn.shard.pride=Holds the Pride aspect. Drops when a boss dies in the Nether.
+tooltip.forbiddenmagicreborn.shard.lust=One of the seven deadly shards, holding the Lust aspect. Whip mobs in the Nether with the riding crop for a chance, no kill needed.
+tooltip.forbiddenmagicreborn.shard.sloth=Holds the Sloth aspect. Drops when a Nether mob dies to anything other than a player.
+tooltip.forbiddenmagicreborn.shard.greed=One of the seven deadly shards, holding the Greed aspect. Try a Fortune pick on quartz ore or a Looting weapon on Nether mobs.
+tooltip.forbiddenmagicreborn.shard.gluttony=One of the seven deadly shards. Edible, restores 1 hunger. Eat while already full in the Nether for a chance at one.
+
+# Collar of Pain, scribing tools
+item.forbiddenmagicreborn.collar_pain.name=Collar of Pain
+tooltip.forbiddenmagicreborn.collar.line=%s: %s / %s vis
+tooltip.forbiddenmagicreborn.collar.hint=Stores vis from damage taken and feeds the wands in your pack
+tooltip.forbiddenmagicreborn.primewell.endless=The ink never runs out
+chat.forbiddenmagicreborn.crystalwell.drained=The crystal cracks and its knowledge flows into your research
+
+# Focus upgrades
+forbiddenmagicreborn.upgrade.hellfire.name=Hellfire
+forbiddenmagicreborn.upgrade.hellfire.text=The arrival point erupts in flame, scorching nearby creatures
+forbiddenmagicreborn.upgrade.pandemonium.name=Pandemonium
+forbiddenmagicreborn.upgrade.pandemonium.text=Sends hostile mobs near the arrival point back where you stood
+
+# Dark enchantments
+enchantment.forbiddenmagicreborn.consuming.name=Consuming
+enchantment.forbiddenmagicreborn.consuming.desc=Garbage disposal
+enchantment.forbiddenmagicreborn.cluster.name=Fiery Core
+enchantment.forbiddenmagicreborn.cluster.desc=The chameleon of the core
+enchantment.forbiddenmagicreborn.educational.name=Educational
+enchantment.forbiddenmagicreborn.educational.desc=You will learn things!
+enchantment.forbiddenmagicreborn.corrupting.name=Corrupting
+enchantment.forbiddenmagicreborn.corrupting.desc=A bad influence on shards
+enchantment.forbiddenmagicreborn.greedy.name=Capitalist
+enchantment.forbiddenmagicreborn.greedy.desc=The unchecked enchantment
+enchantment.forbiddenmagicreborn.voidtouched.name=Voidtouched
+enchantment.forbiddenmagicreborn.voidtouched.desc=Colours of the Outer Lands
+enchantment.forbiddenmagicreborn.impact.name=Impact
+enchantment.forbiddenmagicreborn.impact.desc=One day the walls came tumbling down.
+enchantment.forbiddenmagicreborn.wrath.name=Wrath
+enchantment.forbiddenmagicreborn.wrath.desc=When everything looks like a nail, you just need a heavier hammer
+
+# Wand rod / cap names (original FM lang entries)
+item.Wand.neutronium.rod=Cosmic Neutronium
+item.Wand.orichalcum.cap=Orichalcum Studded
+
+# Botania conversion wands (original FM lang entries)
+item.forbiddenmagicreborn.resource.3.name=Manasteel Nugget
+item.forbiddenmagicreborn.resource.4.name=Elementium Nugget
+item.forbiddenmagicreborn.wand_core.3.name=Livingwood Rod
+item.forbiddenmagicreborn.wand_core.4.name=Dormant Livingwood Rod
+item.forbiddenmagicreborn.wand_core.5.name=Dreamwood Rod
+item.forbiddenmagicreborn.wand_core.6.name=Silent Dreamwood Rod
+item.forbiddenmagicreborn.wand_core.7.name=Dreamwood Staff Core
+item.forbiddenmagicreborn.wand_cap.0.name=Terrasteel Cap
+item.forbiddenmagicreborn.wand_cap.1.name=Manasteel Cap
+item.forbiddenmagicreborn.wand_cap.2.name=Inert Manasteel Cap
+item.forbiddenmagicreborn.wand_cap.3.name=Elementium Cap
+item.forbiddenmagicreborn.wand_cap.4.name=Inert Elementium Cap
+item.Wand.livingwood.rod=Livingwood
+item.Wand.dreamwood.rod=Dreamwood
+item.Wand.manasteel.cap=Manasteel Entwined
+item.Wand.elementium.cap=Elementium Kissed
+item.Wand.terrasteel.cap=Terrasteel Nerfed
+forbiddenmagicreborn.research_page.BOTANY.1=Some mad alchemists say that flowers are the universal language with which the universe was sang into being.<BR><BR>Whether this is true or not, Botanists have discovered a way to harness the energy of flowers and other plant life to accomplish great feats of magic. Some Thaumaturges might scoff at such "filthy hedge wizardry," but there is a lot of power sleeping beneath the earth for those willing to take it.
+forbiddenmagicreborn.research_page.ROD_LIVINGWOOD.1=Livingwood has the fantastic ability to manipulate mana. When combined with the right reagents, it can even convert mana into vis.<BR><BR>The Livingwood Wand will quickly draw mana from storage items in your inventory in order to charge itself.<BR><BR>The infusion process burns the livingwood out, unfortunately. Once infused, the wand rod must be charged in a mana pool in order to be re-awakened.
+forbiddenmagicreborn.research_page.CAP_MANASTEEL.1=Manasteel has very useful properties when it comes to mana manipulation. When crafted into a wand cap, it offers a 10% vis discount. If combined with a wand that can consume mana, it also makes the mana conversion process more efficient.<BR><BR>In order to be used in the creation of a wand, the Inert Manasteel Caps must be infused in a Mana Pool.
+forbiddenmagicreborn.research_page.ROD_DREAMWOOD_STAFF.1=Livingwood is a useful material, but it can't seem to withstand the amount of arcane power needed to make a staff. The elves' dreamwood seems to be up to task, however.<BR><BR>Staves made of dreamwood hold significantly more vis than the equivalent wand and are able to apply more potent power when using foci.<BR><BR>As with livingwood, dreamwood rods must be infused in a mana pool to fully awaken.
+forbiddenmagicreborn.research_page.CAP_ELEMENTIUM.1=Alfheim seems to be a world steeped in magical power, and Elementium is no exception. When crafted into a wand cap and treated with the right materials, Elementium Caps have an exceptional ability to channel vis. When combined with a wand or staff that uses mana, they'll also reduce the mana conversion rate.<BR><BR>Elementium's pretty pink color is just icing on the cake.
+forbiddenmagicreborn.research_page.CAP_TERRASTEEL.1=Sweet Baby Haruhi, this was a terrible idea. What were you thinking?<BR><BR>Terrasteel's oversaturation of mana gives it many of the qualities of the earth it's named after: Strength, durability, density, and... extreme resistance to energy. Terrasteel's sheer inability to channel vis causes most vis to just dissipate harmlessly against it instead of being focused out of the wand.<BR><BR>Apparently just making caps out of every material under the sun isn't a great idea.
+
+# Botania mystery flowers (original FM lang entries)
+tile.botania:flower.whisperweed.name=Whisperweed
+tile.botania:flower.whisperweed.reference=More secrets than Wan Shi Tong
+tile.botania:flower.euclidaisy.name=Euclidaisy
+tile.botania:flower.euclidaisy.reference=It doesn't combustion bend.
+tile.botania:flower.tainthistle.name=Tainthistle
+tile.botania:flower.tainthistle.reference=More intrusive than a Spirit Vine
+forbiddenmagicreborn.research_page.WHISPERWEED.1=A busy thaumaturge has better things to do than run around in the field researching things. To save yourself many hours pulling stacks of cobble apart, you've created a flower that's in touch with the supernatural flow of the universe. The Whisperweed is a magical plant which uses mana to whisper scraps of arcane knowledge into the ears of anyone nearby.<BR><BR>Prolonged exposure to its unearthly murmurs may have a negative effect on your psyche, however...
+forbiddenmagicreborn.research_page.EUCLIDAISY.1=Ethereal Essences are an extremely useful source of rare Auram essentia. Unfortunately, they can be very difficult to come by. Wisps aren't exactly common, and no self-respecting thaumaturge wants to stoop to smashing open a node.<BR><BR>By combining thaumaturgy and hedge magic, you've created a flower that can use mana to rip open the fabric of reality. The rip isn't stable enough to form a node, but it does stay open long enough to drop a single wispy strand of essence. Applying a redstone signal to the flower causes it to stop.
+forbiddenmagicreborn.research_page.TAINTHISTLE.1=When you have unlimited arcane power at your fingertips, small chores like mopping flux goo off your laboratory floor just seem beneath you.<BR><BR>Fortunately, you now have a helper to clean up for you. The Tainthistle will suck up any flux goo or gas nearby and use it to generate mana.
+
+# Original research entries (ForbiddenResearch port)
+tc.research_name.CRYSTALWELL=Crystal Scribing Tools
+tc.research_text.CRYSTALWELL=Arcane Research Grant
+tc.research_name.PRIMEWELL=Primal Scribing Tools
+tc.research_text.PRIMEWELL=Bragging Rights
+tc.research_name.TRANSEMERALD=Emerald Transmutation
+tc.research_text.TRANSEMERALD=Transformation of valuables into emerald
+tc.research_name.BLACKFLOWER=Umbral Rose
+tc.research_text.BLACKFLOWER=Save the squid!
+tc.research_name.RIDINGCROP=Riding Crop
+tc.research_text.RIDINGCROP=Motivating Pain
+tc.research_name.SCHOOLS=Schools of Magic
+tc.research_text.SCHOOLS=There's more than one path to power...
+tc.research_name.CONSUMING=Enchantment: Consuming
+tc.research_text.CONSUMING=Garbage Disposal
+tc.research_name.EDUCATIONAL=Enchantment: Educational
+tc.research_text.EDUCATIONAL=You will LEARN!
+tc.research_name.ROD_profane=Profane Wand
+tc.research_text.ROD_profane=Sign on the dotted line
+tc.research_name.SKULLAXE=Axe of the Skulltaker
+tc.research_text.SKULLAXE=Off with their heads!
+tc.research_name.RINGFOOD=Ring of Nutrition
+tc.research_text.RINGFOOD=Cheese puffs prevent scurvy, right?
+tc.research_name.ARCANECAKE=Thaumic Cake
+tc.research_text.ARCANECAKE=Let them eat cake.
+tc.research_name.FOCUSBLINK=Wand Focus: Blink
+tc.research_text.FOCUSBLINK=Better than a stupid Ender Pearl
+tc.research_name.MORPHTOOLS=Chameleon Tools
+tc.research_text.MORPHTOOLS=There's an enchantment for that...
+tc.research_name.WRATH=Enchantment: Wrath
+tc.research_text.WRATH=When every problem is a nail, all you want is a bigger hammer.
+tc.research_name.GREEDY=Enchantment: Capitalist
+tc.research_text.GREEDY=Unregulated enchanting
+tc.research_name.CORRUPTING=Enchantment: Corrupting
+tc.research_text.CORRUPTING=A bad influence on shards
+tc.research_name.CLUSTER=Enchantment: Fiery Core
+tc.research_text.CLUSTER=Chameleon of the Core
+tc.research_name.IMPACT=Enchantment: Impact
+tc.research_text.IMPACT=Someday that wall is gonna fall.
+tc.research_name.VOIDTOUCHED=Enchantment: Voidtouched
+tc.research_text.VOIDTOUCHED=Colour Out of Space
+tc.research_name.FORK=Diabolist Fork
+tc.research_text.FORK=Arcane tinkering tool
+tc.research_name.TAINTPICK=Pickaxe of Distortion
+tc.research_text.TAINTPICK=Obsidian Buster
+tc.research_name.TAINTTREE=Tainted Tree
+tc.research_text.TAINTTREE=The root of flux bears gross fruit
+tc.research_name.TAINTSTONE=Tainted Stone
+tc.research_text.TAINTSTONE=The Taint rocks on
+tc.research_name.NETHERSHARDS=Nether Shards
+tc.research_text.NETHERSHARDS=Aim to misbehave.
+tc.research_name.WRATHCAGE=Wrath Cage
+tc.research_text.WRATHCAGE=Neverending battle
+forbiddenmagicreborn.research_page.NETHERSHARDS.3=Wrath Shards crystallize around acts of violence. The more excessive the physical force used, the more likely it is for a Wrath Shard to appear.<BR><BR>Sloth Shards congeal when proxies and accidents are used to collect resources without effort.<BR><BR>Envy Shards are taken from those who have them by those that covet them.<BR><BR>Pride Shards materialize when a creature of truly great power is cut down to size.<BR><BR>Gluttony Shards crystallize when someone feasts.<BR><BR>Greed Shards appear when enchantment is used to turn a profit.
+forbiddenmagicreborn.research_page.ROD_PROFANE.1=Strange villagers have been known to procure these wooden wands carved with blasphemous symbols. Profane Wands draw from a mediocre pool of vis, but they seem to be able to refill themselves very quickly from an unseen source.<BR><BR>The runes on the wand sometimes shift and bleed and the wand itself occasionally whispers of demonic contracts and vile deeds.<BR><BR>Prolonged use is not recommended.
+forbiddenmagicreborn.research_page.RINGFOOD.1=People keep scolding you. They insist that you can't just eat cookies all day or that "nutrition doesn't work like that." Well, you've had it with these naysayers.<BR><BR>The Ring of Nutrition provides a boost to the food and saturation values of most foods you eat while wearing the ring on your finger.<BR><BR>(Side effects may include nausea, headaches, cramping, vertigo, diabetes, and sudden interest in homeopathy.)
+forbiddenmagicreborn.research_page.ARCANECAKE.1=If there's one thing you love, it's cake. You would eat its delicious goodness all day if you could, but it always runs out in the end.<BR><BR>To remedy this, you have devised a recipe to infuse a cake with longevity-enhancing magic.  The Thaumic Cake lasts significantly longer than a mundane one and will slowly repair itself as long as there's at least a sliver left.  The enchantments are unstable, however, and the cake cannot be moved again through conventional means once placed down.
+forbiddenmagicreborn.research_page.FOCUSBLINK.1=Ugh.<BR><BR>The only thing that sucks more than getting up is having to walk places. So much woooooork. What's the point of being a big fancy magician if you still have to use your feet like everyone else?<BR><BR>The Blink focus eases the hardships of having to put one foot in front of the other. Just point your wand at a distant location and wave it to teleport yourself there.<BR><BR>Now all you need is a Shower focus and you'll be all set...
+forbiddenmagicreborn.research_page.MORPHTOOLS.1=Chameleon Tools are like three tools in one. When first enchanted, right-clicking while sneaking with the tool in your hand changes it to a blank new enchanting slate, allowing you to enchant it with a completely different set of enchantments. Each tool can hold up to three separate enchantment sets which can be alternated between by right-clicking while sneaking.<BR><BR>The tools have no innate way to remove enchantments once fully enchanted, so make each enchantment count!
+forbiddenmagicreborn.research_page.FORK.1=You've created a tool to help you tinker with various infernal contraptions. The quartz prongs on the Diabolist Fork allow it to attune itself to arcane energies.<BR><BR>Along with being used to tune devices, the fork also makes for a functional weapon.<BR><BR>More information should appear in the following pages as you uncover more research.
+forbiddenmagicreborn.research_page.FORK.wc=If the Diabolist Fork is used to slay a compatible creature with a Blank Imprinting Crystal in your inventory, it will imprint on the crystal.  The Imprinted Crystal can then be used to attune a Wrath Cage to that monster.<BR><BR>The fork can also be used to adjust which essentia type a Wrath Cage is using for fuel. Simply right click on the Wrath Cage with the Diabolist Fork to cycle between the three different fuel types.
+forbiddenmagicreborn.research_page.WRATHCAGE.3=To attune a wrath cage to a specific creature, right click on it with an imprinted crystal.  Slaying a compatible creature with a Diabolist Fork while carrying a blank imprinting crystal will attune the crystal to that monster.
+forbiddenmagicreborn.research_page.CRYSTALWELL.1=Combining elemental shards with your inkwell results in some interesting effects. The Crystal Scribing Tools seem to absorb knowledge as you use them to write. Once the well is empty of ink, you can absorb this knowledge for a small burst of research points by holding the tools in your hand and right clicking. Unfortunately, this burns the tool out and turns it back into a mundane Scribing Tool again.
+forbiddenmagicreborn.research_page.PRIMEWELL.1=You've learned things humans weren't meant to know, seen things humans weren't meant to see, and been places humans weren't meant to go.<BR><BR>What these experiences have taught you is how to refill your inkwell.<BR><BR>By utilizing the strange properties of the Primordial Pearl, you can create a set of scribing tools that will never run out of ink. At the cold, dark end of time when the light of a million stars have died out, the Primal Scribing Tools will still be ready to scribble onwards.
+forbiddenmagicreborn.research_page.TRANSEMERALD.1=You have discovered a way to multiply emeralds by steeping emerald fragments in lucrum harvested from other substances.
+forbiddenmagicreborn.research_page.BLACKFLOWER.1=There's no sight more pathetic than a soggy Thaumaturge.  For all your great and miraculous powers, you still have to go jump in the nearest lake and hunt for squids every time you want to refill your inkwell.<BR><BR>You're done squid hunting.  By infusing a rose with tenebrae and victus, you create a flower that spreads like a weed and whose petals can be crushed for ink.
+forbiddenmagicreborn.research_page.RIDINGCROP.1=A riding crop is, as its name suggests, a tool used to motivate mounts to move faster.  Right clicking with it in your hand while riding a horse or other mount will give the mount a quick lash of pain and cause it to move faster for a little while.<BR><BR>You could hit other creatures with the crop too, but what would possess you to do something like that?
+forbiddenmagicreborn.research_page.SCHOOLS.1=Many Thaumaturges scoff at the idea of dabbling in other forms of magic. Who needs anything other than the pure, miraculous power of Thaumaturgy?<BR><BR>Less judgmental Thaumaturges tell a different story, however. The other magical arts have a lot to offer a budding mage if you know where to look...
+forbiddenmagicreborn.research_page.CONSUMING.1=Sick of having to empty your pack of worthless junk, you've devised an enchantment that will automatically destroy common, unwanted materials.  Any Cobblestone, Dirt, Gravel, or Netherrack mined by a Consuming tool will be destroyed instead of falling to the ground.
+forbiddenmagicreborn.research_page.EDUCATIONAL.1=You've created an enchantment to infuse a weapon with the very essence of knowledge and learning. Hammering such learning into monsters' heads will result in them dropping more experience than normal, depending on the level of enchantment.
+forbiddenmagicreborn.research_page.WRATH.1=Ugh. You need more excessively violent weapons to kill things with. Enchanting is a good start, but there's only so much Sharpness you can squeeze into a typical sword before it starts to liquefy and sprout daisies instead. Your weapons just aren't killing things hard enough.<BR><BR>To amend this, you've created a special enchantment to force even more violence and death into a weapon. The Wrath enchantment increases the offensive power of a weapon, but is still compatible with Sharpness, Bane of Arthropods, and Smite.
+forbiddenmagicreborn.research_page.GREEDY.1=You've discovered a weapon enchantment that allows you to profit from taking lives. Every time a Capitalist weapon slays a hostile creature, there's a chance to drop an Emerald Fragment. If a Capitalist Weapon is used to kill a villager, it will instead drop one of the villager's emeralds.
+forbiddenmagicreborn.research_page.CORRUPTING.1=The Nether is great and all, but it's also kind of a... Hell Hole.<BR><BR>The Corrupting enchant allows you to harvest Nether Shards without having to be in the Nether.  A pickaxe enchanted with Corrupting will randomly corrupt harvested elemental shards, changing them into nether shards. The shards only seem susceptible while they are encased in infused stone, so corrupting a shard cluster will have no effect.
+forbiddenmagicreborn.research_page.CLUSTER.1=You've discovered an enchantment to allow the Chameleon Pickaxe to imitate the effects of the Pickaxe of the Core.  A Chameleon Pickaxe with the Fiery Core enchantment has a chance of dropping clusters when mining certain ores.  Clusters are a lot purer than raw ore and can be smelted for two of the ore's normal smelting result.  Higher levels of Fiery Core increase the chance of dropping clusters.
+forbiddenmagicreborn.research_page.IMPACT.1=The Shovel of the Earthmover mines larger areas than most tools. With the Impact enchantment, so can your Chameleon Pickaxe and Shovel.<BR><BR>A Chameleon Tool with the Impact enchantment mines a 3 x 3 area of blocks instead of just one, making exploratory mining and flattening areas much easier.
+forbiddenmagicreborn.research_page.VOIDTOUCHED.1=Voidmetal's ability to flow back into place after being damaged is fascinating. You sure wish your Chameleon Tools had the same properties...<BR><BR>The Voidtouched enchant gives a Chameleon Tool the same regenerating quality as Void Tools.<BR><BR>Chameleon Tools affected by the enchantment appear to be made of living scaled flesh which morphs back into shape when hurt. Just looking at it is disturbing for your sanity.
+forbiddenmagicreborn.research_page.TAINTSHOVEL.1=Sometimes, the easiest way to remove patches of taint is to just physically remove them.<BR><BR>By reinforcing a thaumium shovel with Silverwood and Order Shards, you have created a tool capable of combating Taint.  The Shovel of the Purifier can dig through pulpy tainted lands as effectively as it can through normal earth.<BR><BR>If held in your hand and right-clicked, the shovel will purify all flux goo and gas from a small radius at the cost of durability. You no longer have to clean up infusion mishaps with a piece of cobblestone!
+forbiddenmagicreborn.research_page.TAINTSHOVEL.2=When digging through taint with the shovel, there's a chance that the twisted energies released will crystallize into Taint Shards.  Unlike other tainted materials, the crystalline pattern keeps these shards stable enough to carry around.
+forbiddenmagicreborn.research_page.TAINTPICK.1=By infusing a thaumium pickaxe with taint, you create a tool capable of cutting through difficult materials.<BR><BR>The Pickaxe of Distortion infects hard materials with taint, weakening them. The harder the material, the more effective the pickaxe is at removing it. Unfortunately, the effects of the taint have an inverse effect when mining softer materials, rendering the pickaxe less effective than just pawing at the block with your bare hands.
+forbiddenmagicreborn.research_page.TAINTTREE.1=The sick, twisted runoff of magical experiments can take on a strange life of its own. Most plants are unable to survive in Tainted Lands, but you've found a way to grow one that can. By steeping a sapling in taint, you create a tree that can thrive in Tainted Lands.<BR><BR>Its wood can also be turned into planks which are resistant to fibrous taint, allowing you to build structures safe from spreading taint.<BR><BR>The tree also seems to bear fruit, but eating them is not recommended...
+forbiddenmagicreborn.research_page.TAINTSTONE.1=Tainted Lands aren't very safe places to be. Fibrous Taint hungrily spreads and crawls over most surfaces, eventually enveloping them and making them unsafe to walk on. The fibers don't appear to be harmful to tainted creatures or materials, however.<BR><BR>By mixing taint in with regular stone, you've created a magical material which is structurally stable, but resistant to the spread of fibrous taint. Tainted Stone can be used to build surfaces in Tainted Lands which are safe to walk on.<BR><BR>Not that building in a Tainted Land is advised...
+
+# Missing research entries (round 2)
+tc.research_name.SUBCOLLAR=Collar of Pain
+tc.research_text.SUBCOLLAR=Pain and Magic
+tc.research_name.TAINTSHOVEL=Shovel of the Purifier
+tc.research_text.TAINTSHOVEL=Like a hot knife through really gross butter
+forbiddenmagicreborn.research_page.SKULLAXE.1=Some monsters just really boil your blood. Skeletons! Always clacking around and using you for target practice. Or those Creepers! They just creep around blowing things up like they own the place! You wish you could just chop all their smug heads off and place them on pikes.<BR><BR>Fortunately, you've discovered an item that will let you do just that.  The Axe of the Skulltaker has a chance to remove the heads of monsters it slays. It might even work on other humans! Unfortunately, the infusion leaves the axe far too bloodthirsty to effectively cleave through boring plant matter.
+forbiddenmagicreborn.research_page.SUBCOLLAR.1=Sometimes, people just want to get hurt. Especially if there's a benefit...<BR><BR>The Collar of Pain has all the capabilities of an Amulet of Vis Storage with the added bonus that it will generate vis whenever you take damage. The more you get hurt, the more vis it generates.
+
+# Enchantment names (1.12.2 lookup uses the key without .name)
+enchantment.forbiddenmagicreborn.consuming=Consuming
+enchantment.forbiddenmagicreborn.cluster=Fiery Core
+enchantment.forbiddenmagicreborn.educational=Educational
+enchantment.forbiddenmagicreborn.corrupting=Corrupting
+enchantment.forbiddenmagicreborn.greedy=Capitalist
+enchantment.forbiddenmagicreborn.voidtouched=Voidtouched
+enchantment.forbiddenmagicreborn.impact=Impact
+enchantment.forbiddenmagicreborn.wrath=Wrath
+
+# FOREVA's wand enchantments: its own lang ships no keys for these
+enchantment.frugal=Frugal
+enchantment.potency=Potency
+enchantment.wand_fortune=Wand Fortune
+
+# FM wand rods (FOREVA lang has no keys for these)
+item.Wand.tainted.rod=Tainted
+item.Wand.infernal.rod=Infernal
+item.Wand.profane.rod=Profane

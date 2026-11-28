@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "forbiddenmagicreborn:blocks/flower_black"
+  }
+}

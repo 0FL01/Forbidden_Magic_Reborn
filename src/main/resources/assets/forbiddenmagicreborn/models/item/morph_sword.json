@@ -1,0 +1,7 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "forbiddenmagicreborn:items/morph_sword",
+    "layer1": "forbiddenmagicreborn:items/morph_sword_eye"
+  }
+}

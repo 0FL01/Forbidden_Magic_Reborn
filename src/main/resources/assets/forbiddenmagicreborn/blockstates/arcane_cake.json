@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "forbiddenmagicreborn:arcane_cake"
+    },
+    "bites=1": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice1"
+    },
+    "bites=2": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice1"
+    },
+    "bites=3": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice2"
+    },
+    "bites=4": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice2"
+    },
+    "bites=5": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice3"
+    },
+    "bites=6": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice3"
+    },
+    "bites=7": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice4"
+    },
+    "bites=8": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice4"
+    },
+    "bites=9": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice5"
+    },
+    "bites=10": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice5"
+    },
+    "bites=11": {
+      "model": "forbiddenmagicreborn:arcane_cake_slice6"
+    },
+    "inventory": {
+      "model": "forbiddenmagicreborn:arcane_cake"
+    }
+  }
+}

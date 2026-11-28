@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "check_decay=true,decayable=true": {
+      "model": "forbiddenmagicreborn:taint_leaves"
+    },
+    "check_decay=true,decayable=false": {
+      "model": "forbiddenmagicreborn:taint_leaves"
+    },
+    "check_decay=false,decayable=true": {
+      "model": "forbiddenmagicreborn:taint_leaves"
+    },
+    "check_decay=false,decayable=false": {
+      "model": "forbiddenmagicreborn:taint_leaves"
+    }
+  }
+}

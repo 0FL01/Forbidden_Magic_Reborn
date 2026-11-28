@@ -1,0 +1,64 @@
+// Forbidden Magic: Reborn — Thaumcraft 4 (1.12.2 / FOREVA) addon
+// Toolchain: JDK 8 + Gradle 4.10.3 + ForgeGradle 3.0.197
+// The local ForgeGradle cache on this machine is FG3, and the 1.12.2 userdev
+// output lives in minecraft_user_repo, so FG3 reuses it without re-downloading.
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+version = mod_version
+group = mod_group
+archivesBaseName = mod_name
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+    // makeObfSourceJar = false
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+
+    // Foreva's Thaumcraft 4 port. fg.deobf remaps the SRG names inside the jar
+    // to MCP stable_39 so thaumcraft.api.* and inherited MC members resolve.
+    implementation fg.deobf(files('libs/Thaumcraft-1.0.0-universal.jar'))
+
+    // Botania, compile-time only (mana drain API + recipe registration). The
+    // runtime jar lives in the player's mods folder.
+    implementation fg.deobf(files('libs/Botania-1.12.2-r1.10-364.4.jar'))
+
+    // Compile-only stubs for the baubles API. The real classes ship inside the
+    // Baubles / BaublesEX jar at runtime, so nothing here is packaged.
+    compileOnly files('libs/baubles-stub.jar')
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': '1.12.2'
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}

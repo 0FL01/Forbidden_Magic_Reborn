@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "forbiddenmagicreborn:blocks/sapling_taint"
+  }
+}
