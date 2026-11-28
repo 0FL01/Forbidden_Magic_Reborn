@@ -1,302 +1,181 @@
-# Forbidden Magic: Reborn
+# 禁忌魔法重生 / Forbidden Magic Reborn
 
-Thaumcraft 4 附属模组，把 1.7.10 的 Forbidden Magic 的核心机制移植到
-Minecraft 1.12.2，宿主为本仓库同目录下的 `Thaumcraft-1.0.0-universal.jar`
-（0FL01 的 Thaumcraft 4.2 FOREVA 移植）。
+![Forge](https://img.shields.io/badge/Forge-1.12.2--14.23.5.2860-blue) ![License](https://img.shields.io/badge/License-WTFPL-green) ![MC](https://img.shields.io/badge/Minecraft-1.12.2-red)
 
-## 前置
+---
 
-| 项 | 版本 |
+## 项目介绍 / Introduction
+
+禁忌魔法重生（Forbidden Magic Reborn）是将 SpitefulFox 的经典模组 **禁忌魔法（Forbidden Magic）** 移植到 **Minecraft 1.12.2** 的重生版本。原作基于神秘时代 4（Thaumcraft 4 / 1.7.10），本移植以 **FOREVA**（Thaumcraft 4 的 1.12.2 移植版）为主模组，将禁忌魔法的物品、方块、附魔、研究、植物魔法（Botania）联动等内容逐项按原作者源码核对移植。
+
+Forbidden Magic Reborn is a revival port of SpitefulFox's classic mod **Forbidden Magic** to **Minecraft 1.12.2**. The original was built on Thaumcraft 4 (1.7.10); this port targets **FOREVA** (the 1.12.2 Thaumcraft 4 port) as its host mod, and every item, block, enchantment, research entry and Botania crossover was ported line-by-line against the original author's source code.
+
+核心内容 / Highlights:
+
+- 七宗罪黑暗要素与七宗罪碎片（Seven deadly sin aspects and shards）
+- 八个黑暗附魔，经渗透祭坛获取（Eight dark enchantments, applied via the Infusion Altar）
+- 炼狱 / 腐化 / 亵渎杖芯，腐化之树等腐化生态（Infernal / Tainted / Profane wand rods, tainted tree line）
+- 暴怒之笼、奥法蛋糕、下界之星方块等方块（Wrath cage, Arcane cake, Nether star block, etc.）
+- 植物魔法联动：活木 / 梦之木杖部件与三朵功能花（Botania crossover: livingwood / dreamwood wand parts and three mystery flowers）
+- 完整的魔导手册研究树，含 26 项研究（Full thaumonomicon research tree with 26 entries）
+
+---
+
+## 项目图片 / Screenshots
+
+<!-- 预留位置 / Reserved placeholders -->
+
+| 游戏截图 | In-game screenshot |
+|---|---|
+| *（待添加 / To be added）* | *（待添加 / To be added）* |
+
+---
+
+## 已实现物品 / Implemented Items
+
+以下为创造物品栏中全部物品与方块 / All items and blocks available in the creative inventory:
+
+### 材料 / Materials
+
+| 名字 Name | 用途 Purpose | 获取途径 Obtainment |
+|---|---|---|
+| 暴怒碎片 Wrath Shard | 附魔与合成材料（暴怒之笼、炼狱杖柄等） Enchanting & crafting | 下界击杀敌对生物概率掉落，概率随攻击力与锋利 / 亡灵杀手提升 Chance drop on Nether hostiles, scaled by attack damage, Sharpness / Smite |
+| 妒忌碎片 Envy Shard | 合成材料 Crafting material | 击杀僵尸猪人概率掉落 Chance drop from zombified piglins |
+| 腐化碎片 Taint Shard | 合成腐化装备 Crafting tainted gear | 净化铲挖掘腐化方块概率结晶 Crystallization when the Purifying Shovel digs tainted blocks |
+| 傲慢碎片 Pride Shard | 合成材料 Crafting material | 下界任意 Boss 死亡概率掉落 Chance drop when a boss dies in the Nether |
+| 欲望碎片 Lust Shard | 合成材料 Crafting material | 下界受到其他玩家伤害时概率掉落（攻击者持马鞭概率更高） Chance drop while hurt by another player in the Nether (riding crop boosts it) |
+| 怠惰碎片 Sloth Shard | 合成材料 Crafting material | 下界中被非玩家来源杀死的敌对生物概率掉落 Chance drop from Nether hostiles killed by non-player sources |
+| 贪婪碎片 Greed Shard | 合成材料 Crafting material | 下界用抢夺武器击杀敌对生物概率掉落 Chance drop from Nether hostiles killed with a Looting weapon |
+| 饕餮碎片 Gluttony Shard | 可食用；进食繁殖 Edible; eating breeds more | 进食任意食物时概率获得 Chance drop when eating any food |
+| 绿宝石碎片 Emerald Fragment | 合成材料 Crafting material | 极限丘陵击杀蠹虫高概率掉落（其他生物群系低概率） Silverfish kill drop, frequent in Extreme Hills, rare elsewhere |
+| 暗影墨水 Umbral Ink | 书写 / 染色材料，含 Tenebrae 要素 Scribing / dye material, carries Tenebrae | 暗影玫瑰合成 Crafted from the Umbral Rose |
+| 腐血碎片 Tainted Blood Chunk | 合成材料 Crafting material | 虚弱 III 下击杀腐化生物概率掉落 Chance drop on killing a tainted mob under Weakness III |
+| 魔钢粒 Manasteel Nugget | 合成惰性魔钢杖端 Crafting inert manasteel caps | 奥术工作台 / Botania Arcane crafting / Botania |
+| 元素钢粒 Elementium Nugget | 合成惰性元素钢杖端 Crafting inert elementium caps | 奥术工作台 / Botania Arcane crafting / Botania |
+
+### 法杖部件 / Wand Parts
+
+| 名字 Name | 用途 Purpose | 获取途径 Obtainment |
+|---|---|---|
+| 腐化杖柄 Tainted Rod | 法杖杖柄，智能回复 Vis Wand rod, self-recharging vis | 注魔台合成 Infusion crafting |
+| 炼狱杖柄 Infernal Rod | 法杖杖柄，自带充能 Wand rod, self-charging | 注魔台合成 Infusion crafting |
+| 渎神杖柄 Profane Rod | 法杖杖柄，契约机制 Wand rod with a contract mechanic | 注魔台合成（需 Lust 研究） Infusion crafting (Lust research) |
+| 活木杖柄 / 休眠活木杖柄 Livingwood Rod / Dormant Livingwood Rod | 消耗背包 Botania 魔力自我充能（容量 100） Drains Botania mana from your inventory (100 vis) | 注魔（惰性版）→ 魔力池 10000 mana 激活 Infusion (inert) → awakened in a Mana Pool for 10,000 mana |
+| 梦之木杖柄 / 休眠梦之木杖柄 Dreamwood Rod / Silent Dreamwood Rod | 同上，容量 100 Same, 100 vis | 同上（梦之木） Same (dreamwood) |
+| 梦之木杖芯 Dreamwood Staff Core | 法杖（staff）杖芯，容量 250，可镶符文 Staff core, 250 vis, accepts runes | 奥术工作台合成 Arcane crafting |
+| 泰拉钢 / 魔钢 / 惰性魔钢 / 元素钢 / 惰性元素钢杖端 Terrasteel / Manasteel / Inert Manasteel / Elementium / Inert Elementium Cap | 法杖杖端（减耗 / 增耗不同） Wand caps (varying cost modifiers) | 魔钢 / 元素钢：奥术合成 → 魔力池或注魔激活；泰拉钢：普通合成 Manasteel / elementium: arcane craft → pool / infusion; terrasteel: normal crafting |
+| 镶嵌奥利哈康杖端宇宙中子权杖 Orichalcum-Studded Cosmic Neutronium Sceptre | 创造专属：容量 13501，每 tick 六要素回满，90% Vis 减免 Creative-only: 13,501 vis, refills every tick, 90% vis discount | 仅创造物品栏（神秘时代分页） Creative inventory only (thaumcraft tab) |
+
+### 工具与饰品 / Tools & Trinkets
+
+| 名字 Name | 用途 Purpose | 获取途径 Obtainment |
+|---|---|---|
+| 净化铲 Shovel of the Purifier | 挖掘腐化方块，右键净化咒波（概率掉腐化碎片） Digs tainted blocks, right-click cleanses flux (chance of taint shards) | 注魔台合成 Infusion crafting |
+| 畸变镐 Pickaxe of Distortion | 挖掘等级 5（可采黑曜石），材质速度仅作用于镐类方块 Harvest level 5 (obsidian+), material speed only on pickaxe-tier blocks | 注魔台合成 Infusion crafting |
+| 啄颅斧 Axe of the Skulltaker | 攻击附带斩首效果（掉生物头颅） Beheading bonus (drops mob heads) | 注魔台合成 Infusion crafting |
+| 避役镐 / 铲 / 斧 / 剑 Chameleon Pickaxe / Shovel / Axe / Sword | 潜行右键四形态切换，可附黑暗附魔 Sneak-right-click to morph between four forms; accepts dark enchantments | 注魔台合成（四种注魔） Infusion crafting (four recipes) |
+| 妖魔之叉 Diabolist Fork | 调校暴怒之笼、印刻留影水晶、切换笼子燃料 Calibrates the wrath cage, imprints mob crystals, cycles cage fuel | 注魔台合成 Infusion crafting |
+| 马鞭 Riding Crop | 鞭策生物；配合苦痛项圈提升欲望碎片掉率 Whips mobs; boosts Lust shard drops with the Collar of Pain | 普通合成 Normal crafting |
+| 空白 / 印刻留影水晶 Blank / Imprinted Mob Crystal | 印刻生物物种（42 种），用于调校暴怒之笼 Imprints a species (42 accepted) for the wrath cage | 坩埚合成（钻石 + 心智 / 能量要素）→ 手持妖魔之叉击杀对应生物印刻 Crucible crafting → imprint by killing a mob with the fork |
+| 水晶笔与墨 Crystal Scribing Tools | 水晶书写工具（研究用） Crystal scribing tools (for research) | 奥术工作台合成 Arcane crafting |
+| 元始笔与墨 Primal Scribing Tools | 元始书写工具（研究用） Primal scribing tools (for research) | 奥术工作台合成（元始珍珠） Arcane crafting (primal pearl) |
+| 法杖核心：闪烁 Wand Focus: Blink | 瞬移 128 格，支持地狱火 / 潘多魔尼姆升级 Teleport up to 128 blocks; hellfire / pandemonium upgrades | 注魔台合成 Infusion crafting |
+| 滋养指环 Ring of Nutrition | 佩戴时进食额外回复饥饿（免疫饥饿） Flat hunger bonus while worn (no starvation) | 奥术工作台合成 Arcane crafting |
+| 苦痛项圈 Collar of Pain | 项链栏：受伤害充能六要素（每点伤害 3 次随机 +1 vis），自动喂养法杖 Amulet slot: damage charges random aspects (3 rolls per point), feeds carried wands | 注魔台合成 Infusion crafting |
+
+### 方块 / Blocks
+
+| 名字 Name | 用途 Purpose | 获取途径 Obtainment |
+|---|---|---|
+| 暴怒之笼 Wrath Cage | 玩家版刷怪笼：留影水晶调校物种，持续生成，红石暂停，笼内生物可见 Player-built spawner: calibrate with a mob crystal, redstone pauses it, caged mob visible inside | 注魔台合成 Infusion crafting |
+| 奥法蛋糕 Arcane Cake | 12 片可食用，放置后随时间自我修复 Edible in 12 slices, self-repairs over time | 注魔台合成 Infusion crafting |
+| 下界之星方块 Nether Star Block | 信标基座，合成材料 Beacon base, crafting material | 普通合成（下界之星） Normal crafting |
+| 腐化木头 / 木板 / 树叶 / 树苗 Tainted Log / Planks / Leaves / Sapling | 腐化树系：木板可烧六重煤炭 Tainted tree: planks smelt into sixfold coal | 树苗种植生长（坩埚合成树苗） Grow from saplings (crucible-crafted sapling) |
+| 腐化石头 / 腐化石砖 Tainted Stone / Brick | 建筑材料（砖 = 石 × 4） Building blocks (bricks = stone × 4) | 奥术工作台（8 石 + 腐化产物 = 9） Arcane crafting |
+| 暗影玫瑰丛 / 暗影玫瑰 Umbral Rose Bush / Umbral Rose | 装饰与暗影墨水原料 Decoration and umbral ink source | 坩埚合成（牡丹） Crucible crafting (peony) |
+| 墨花 Ink Flower | 产出暗影墨水 Yields umbral ink | 坩埚合成，作物式生长 Crucible crafting, grows like a crop |
+
+### 附魔 / Enchantments
+
+八个黑暗附魔**只能通过渗透祭坛施加**（与原作一致，附魔台 / 铁砧均不可用），需解锁对应研究：
+
+The eight dark enchantments are applied **only via the Infusion Altar** (as the original — no enchanting table / anvil path), gated behind their research entries:
+
+| 名字 Name | 作用对象 Applies to | 效果 Effect |
+|---|---|---|
+| 挥霍 Consuming | 镐 / 铲 Pickaxe / Shovel | 挖掘掉落匹配名单的物品直接销毁 Destroys worthless drops while mining |
+| 炽心 Fiery Core | 避役镐 Chameleon pickaxe | 无时运时按概率转化特殊掉落 Special mining results without Fortune |
+| 教育 Educational | 武器 Weapons | 击杀经验 = 3 × 基础经验 × 等级 Multiplies kill XP |
+| 堕落 Corrupting | 镐 Pickaxe | 挖蕴魔石概率将要素碎片扭曲为七宗罪碎片 Ore fragments morph into sin shards |
+| 剥削 Capitalist | 武器 Weapons | 击杀掉落绿宝石 / 绿宝石碎片 Emerald drops from kills |
+| 虚空之触 Voidtouched | 避役四件 Chameleon tools | 每 10 tick 自我修复 1 点（+1 扭曲） Self-repair every 10 ticks (+1 warp) |
+| 冲击 Impact | 避役镐 / 铲 Chameleon pickaxe / shovel | 3×3 连锁挖掘 3×3 tunnel excavation |
+| 暴怒 Wrath | 武器 / 斧 Weapons / Axes | 攻击伤害 +1.25 / 级 +1.25 damage per level |
+
+---
+
+## 测试用的 Forge 版本 / Tested Forge Version
+
+| 项 / Item | 版本 / Version |
 |---|---|
 | Minecraft | 1.12.2 |
 | Forge | 14.23.5.2860 |
-| Thaumcraft | 1.0.0 (FOREVA, TC 4.2.3.5) |
-| Java | **8**（必须） |
-| Gradle | 4.10.3 |
-| ForgeGradle | 3.0.197 |
+| 主模组 / Host mod | FOREVA（Thaumcraft-1.0.0-universal.jar） |
+| 前置 / Dependency | Baubles（实测 / tested: BaublesEX-1.12.2-2.3.7） |
+| 可选联动 / Optional | Botania r1.10-364.4 |
+| Java | **8**（必须 / required） |
 
-## 构建
+---
 
-**只用一条命令：**
+## 安装方法 / Installation
 
-```bash
-./build.sh
-```
+1. 安装 Minecraft 1.12.2 与对应版本的 Forge（Install Minecraft 1.12.2 and matching Forge）
+2. 将 FOREVA（Thaumcraft）与 Baubles 的 jar 放入 `mods` 文件夹（Put the FOREVA and Baubles jars into your `mods` folder）
+3. 将本模组的 `ForbiddenMagicReborn-1.0.0.jar` 放入同一 `mods` 文件夹（Drop `ForbiddenMagicReborn-1.0.0.jar` into the same `mods` folder）
+4. （可选）安装 Botania 以启用植物魔法联动（Optionally add Botania for the crossover content）
+5. 启动游戏，在魔导手册中解锁「禁忌魔法」研究分页（Launch the game and unlock the FORBIDDEN research tab in your thaumonomicon）
 
-已实测通过：`BUILD SUCCESSFUL in 1m 02s`（clean 全量），产物
-`build/libs/ForbiddenMagicReborn-1.0.0.jar`（390 KB，221 个条目）。
+---
 
-脚本做四件事：定位自带的 Zulu 8 JDK → 校验它确实是 JDK（存在 `bin/javac.exe`）
-→ 命令行传 `-Dorg.gradle.java.home` → 带 `--offline --console=plain` 调 Gradle
-4.10.3，最后打印 jar 路径、大小与 sha256。
-
-其它用法：
+## 自行构建 / Building from Source
 
 ```bash
-./build.sh compileJava     # 只编译，快速验证
-./build.sh clean build     # 干净全量
-RESET=1 ./build.sh         # 先 --stop 掉旧 daemon，构建卡住时用
+# 1. 准备依赖（放入 libs/）Place dependencies into libs/:
+#    - Thaumcraft-1.0.0-universal.jar   (FOREVA)
+#    - Botania-1.12.2-r1.10-364.4.jar   (可选 / optional)
+#    baubles-stub.jar 已随仓库附带（编译期占位，运行时使用真实 Baubles）
+#    baubles-stub.jar ships with the repo (compile-time stub; use real Baubles at runtime)
+
+# 2. 构建 Build（JDK 8）:
+bash build.sh
+# 产物 / Output: build/libs/ForbiddenMagicReborn-1.0.0.jar
 ```
 
-### 为什么不能直接敲 `gradle`
+- 需要 JDK 8；构建脚本自动定位本机 JDK 与 Gradle 4.10.3（The build script locates the local JDK and Gradle 4.10.3 automatically）
+- 本项目因 ForgeGradle 3 离线环境限制，使用 `--offline` 与本地 Gradle 缓存构建（Builds run `--offline` against a local Gradle cache）
 
-本机有三处坑，脚本都绕开了：
+---
 
-1. **`~/.gradle/gradle.properties` 曾把 `org.gradle.java.home` 指向
-   `Desktop/build-tools/jdk17/...`，该目录早已随项目搬移消失。** 于是每次需要新起
-   Gradle 进程的构建（尤其 `--no-daemon`）都会失败并报
-   `Could not dispatch a message to the daemon`。该行已注释掉。
-   之前 daemon 模式“看起来正常”只是因为它复用了已启动的旧进程，不是它更稳。
-2. **`JAVA_HOME` 指向 JRE（`jre1.8.0_511`，没有 javac），PATH 上的 `javac` 是 25。**
-   两者都编不了 1.8 源码，所以 JDK 必须在命令行显式指定。
-3. **项目路径含中文，而 `gradle.properties` 按 ISO-8859-1 解析**，把 JDK 路径写进去
-   会变成 `.../??????/...` 并报 `Java home supplied is invalid`。所以
-   `org.gradle.java.home` 只放在脚本的命令行参数里，配置文件里绝不写。
+## 代码语言比例及代码类型 / Language Breakdown
 
-诊断信息被强制成英文（`-Duser.language=en`）：JDK 8 的 javac 在中文 Windows 上
-输出 GBK，在 UTF-8 终端里显示为乱码；而 `sun.stdout.encoding` 会被 java 启动器
-覆盖，设了无效。代价是报错行里的路径前缀仍会乱码，不影响定位到具体文件。
-
-几点说明：
-
-- **必须用 FG3，不是 FG2.3。** 本机缓存的是 `ForgeGradle:3.0.197`，
-  1.12.2 的 userdev 产物也落在 FG3 的 `minecraft_user_repo` 结构里。
-  FG2.3 需要另外下载插件和整套 2.3 缓存。
-- **必须加 `--offline`。** FG3 的 `MCPRepo.findVersion()` 会去远程校验
-  etag，本机到 `libraries.minecraft.net` 不通会直接超时失败；加 `--offline`
-  后它改用 `~/.gradle/caches/forge_gradle` 里的本地文件。
-- **`fg.deobf(files(...))` 会告警 `Cannot deobfuscate ... using obfuscated
-  version!`，可以忽略。** FOREVA 的 `thaumcraft.api.*` 方法名本身就是原始名
-  （它是 clean-room 重写，不是反编译改名），所以不需要重映射也能编译。
-  只有它内部调用 MC 的部分是 SRG 名，而我的代码不直接引用那些。
-- 构建目标用 2860 而非 2847，因为本机缓存里只有 2860。两者都是 1.12.2，
-  对模组无行为差异。
-
-产物已做 reobf：反编译 `DarkAspects.class` 可见 `func_190926_b`
-（`ItemStack.isEmpty` 的 SRG 名），class 主版本 52（Java 8），可直接放入
-`mods/`。
-
-## 已实现
-
-**要素（7 个）** — 通过 `Aspect` 的公开构造器注册，配色与组成对齐原模组：
-
-| tag | 名称 | 组成 | 色值 |
+| 语言 / Language | 占比 Share | 类型 Type | 规模 Size |
 |---|---|---|---|
-| `infernus` | 下界 | Ignis + Praecantatio | `0xFF0000` |
-| `ira` | 暴怒 | Telum + Ignis | `0x870404` |
-| `invidia` | 妒忌 | Sensus + Fames | `0x00BA00` |
-| `superbia` | 傲慢 | Volatus + Vacuos | `0x9639FF` |
-| `gula` | 饕餮 | Fames + Vacuos | `0xD59C46` |
-| `desidia` | 怠惰 | Vinculum + Spiritus | `0x6E6E6E` |
-| `luxuria` | 欲望 | Corpus + Fames | `0xFFC1CE` |
+| Java | ~91% | 模组逻辑：物品 / 方块 / 附魔 / 研究注册，TileEntity，事件处理器，Botania subtile Mod logic: registration, tile entities, event handlers, Botania subtiles | 70 文件，约 7800 行 70 files, ~7,800 lines |
+| JSON | ~9% | 资源描述：物品 / 方块模型、blockstate、mcmod.info Resource descriptors: models, blockstates, mcmod.info | 95 文件，约 780 行 95 files, ~780 lines |
+| .lang | 本地化 | 简体中文 / English（US）Localization: zh_CN / en_US | 2 文件，约 590 行 2 files, ~590 lines |
+| PNG | 贴图 | 物品、方块、要素、研究图标 Textures: items, blocks, aspects, icons | 109 文件 109 files |
 
-**物品** — 名称与 MC百科条目一致
+代码风格 / Code style: Java 8，面向 1.12.2 MCP stable_39 映射，服务端逻辑与客户端渲染通过 `@SideOnly` 严格分离（Java 8, targeting 1.12.2 MCP stable_39 mappings, with clean server / client separation via `@SideOnly`）。
 
-- 罪孽碎片 `deadly_shard`，7 个 meta：暴怒/妒忌/腐化/傲慢/欲望/怠惰/贪婪
-- 饕餮碎片 `gluttony_shard`
-- 资源 `resource`：绿宝石碎片 / 暗影墨水 / 腐血碎片
-- 杖柄 `wand_core`：腐化杖柄 / 炼狱杖柄 / 渎神杖柄
-- 留影水晶 `mob_crystal`：空白（meta 0）+ 已烙印（meta 1），物种存在 NBT 里。
-  **沿用原模组机制**：手持妖魔之叉（主手或副手）击杀受支持的生物，背包（快捷栏优先）
-  第一个空白水晶会变成该生物的水晶；右键空白水晶没有任何效果。
-  受支持物种固定为 42 种 —— 原版 24 种 + 神秘时代 18 种（详见 `MobSpecies`），
-  岩精只接受强盗职业（`getPechType()==0`），法师与猎手被排除；
-  boss（凋零、末影龙、`thaumcraft:TaintacleGiant`、`EntityThaumcraftBoss` 子类）
-  永不接受。`config/forbiddenmagicreborn.cfg` 的 `crystals.allowAllMobs`
-  默认 false，改为 true 后接受所有模组的非 boss 生物（原作者警告可能损坏区块或存档）
-- 材料：腐化果实（腐化树叶 1/20 掉落）、六重煤炭（腐化木头烧制，燃烧时间 1-2400 tick 随机）
-- 工具：净化铲（挖腐化方块同速、4.53% 掉腐化碎片、右键净化 11x9x11 的咒波粘浆/瓦斯，上限 15 耐久）、
-  畸变镐（硬度反转：黑曜石类硬块快、泥土石头慢，基岩类仍挖不动）、
-  避役镐/铲/斧/剑（潜行右击轮换三个独立镜像：附魔表存 `ench`、当前镜像的存进 `enchantsN`，
-  名称同理存 `display.NameN`；代价 5 耐久 + `thaumcraft:wandfail` 音效；
-  宝石颜色随 `phase` 切换——按原作者仓库的双层渲染移植：底层 `chameleon*` 原版
-  绿色贴图 + 上层灰度 `eye*` 眼睛贴图，客户端 `IItemColor` 按 NBT phase 染成
-  红 0x980000 / 蓝 0x0010CC / 黄 0xE5DA00（与 1.7.10 的 getColorFromItemStack 一致）、
-  啄颅斧（实为剑：可格挡、吃剑附魔、不加速破坏；击杀掉头颅，凋灵骷髅 25.6%）、
-  妖魔之叉、马鞭（坐骑 8 秒速度 II、玩家 3 秒速度 II+急迫 II、攻击 +4）、
-  水晶笔与墨（100 点墨，耗尽后带附魔光效，右击换取各要素 1-4 点研究点并变回普通笔与墨）、
-  元始笔与墨（耐久锁 0，永不耗尽；元始珍珠作催化剂，合成后回到工作台）
-  两者都能像普通笔与墨那样把相邻两个台桌变成研究台（直接调用 `ItemInkwell#onItemUseFirst`）
-- 饰品：
-  - 滋养指环（`ring_nutrition`，戒指槽）：每次进食额外 +1 饥饿，与食物种类无关；
-    3% 几率获得 5 秒反胃；佩戴时下界掉饕餮碎片的几率从 20% 提到 40%
-  - 苦痛项圈（`collar_pain`，护符槽）：继承神秘时代的魔力存储护身符，每个要素可存 250 vis；
-    每点伤害转化 2 vis（`/kill`、`/suicide` 的虚空伤害会一次填满）；每 20 tick 把魔力
-    优先灌进背包里的法杖/权杖/手杖
+---
 
-**方块**
-- 暴怒之笼 `wrath_cage`：**注魔**获得。放入怪物留影水晶后每 **3 秒（60 tick）** 一轮、
-  每轮 2-3 只生成，附近同类超过 12 只时停手；被打碎时掉出水晶。
-  - **生成前置**：以笼子为中心的 3×3、从笼子层到上方两层（共 27 格）必须保持空旷，
-    只放行红石元件（拉杆、按钮、红石线、红石火把、中继器/比较器）。不再要求脚下有地面。
-  - **要素燃料**：每个物种有三种可选要素（主要素 + 暴怒 Ira + 怠惰 Desidia），
-    **任意一种**即可驱动，不需要凑齐；羊是例外，它同时接受布匹与野兽，共 4 个候选。
-    手持妖魔之叉右击笼子循环切换，切换结果会以动作栏提示显示；每生成 1 只消耗
-    `blocks.wrathCageEssentiaPerSpawn`（默认 1）点。
-  - **供料**：优先直接吸取笼子正下方的 `IAspectContainer`（源质罐无需接管道），
-    否则向六个邻面的 `IEssentiaTransport` 抽取。缺料时每 10 秒向 8 格内玩家提示一次。
-  - **红石**：由 `blocks.wrathCageRedstoneMode` 控制 —— `0` 忽略红石（默认，放上水晶和要素就跑）、
-    `1` 需要红石信号才工作、`2` 红石信号暂停（原版刷怪笼风格）。之前默认是 `2`，插个拉杆
-    打开反而停工，正是"没反应"的元凶。
-  - 要素对照：布匹=蜘蛛/羊，下界=恶魂，贪婪=村民/僵尸猪人/岩精强盗/蠹虫，
-    腐化=全部腐化生物与神秘史莱姆，火=烈焰人/爬行者/岩浆怪/九狱炎蝠，飞行=蝙蝠/鸡，
-    异域=末影人/邪术守卫/邪术爪牙/血腥教徒/血腥骑士/行尸走肉，野兽=猪/牛/马/豹猫/狼/羊，
-    粘液=史莱姆，魔法=女巫，死亡=骷髅，感知=鱿鱼，剧毒=洞穴蜘蛛，植物=哞菇，
-    灵气=精灵，肉体=僵尸，思维=红眼僵尸/红眼僵尸巨人
-- 奥法蛋糕 `arcane_cake`：12 片，每片回复 1 格饥饿（`addStats(2, 1.0F)`）。
-  被咬后每 20 tick 自动补回 1 片——用 `world.scheduleUpdate` 链式调度，补满即停，
-  没人动过的蛋糕不跑刻；**最后一片永远吃不到**，所以只要不破坏就能一直吃。
-  挖掘、精准采集都不掉落（`quantityDropped` 0 + `canSilkHarvest` false），
-  只能用方块替换类手段（神秘时代的法杖核心：更替）或搬方块工具移走；
-  12 个状态按原版 7 段蛋糕外形映射（`arcane_cake_slice1..6`）
-- 下界之星方块 `star_block`：9 颗下界之星压缩而成，可反向分解回 9 颗；
-  覆写 `Block#isBeaconBase` 返回 true，可当信标基座（原版信标只认铁/金/钻石/绿宝石块，
-  不覆写这个方法就会判定失败）
-- 腐化木头 / 腐化木板：材质为 `WOOD`，而神秘时代的腐化纤维只转化
-  草/土/沙/黏土等土壤材质（`BlockTaintFibres.isTaintSoilTarget`），所以用它盖的东西
-  不会被腐化纤维吞掉，可以当阻隔墙用
-- 腐化树苗 / 腐化石头 / 腐化石砖（树苗会长出歪斜的腐化树）
-- 腐化树叶：固定为**不衰减**状态（`decayable=false`，旧存档的四种 meta 全部收敛到这一态），
-  破坏音效在 postInit 时直接复制 `ConfigBlocks.blockFluxGoo` 的 `SoundType`（咒波黏浆）；
-  1/20 掉腐化果实、1/40 掉腐化树苗；**剪刀不保底掉树叶**（`isShearable` 返回 false），
-  用剪刀破坏只走同样的概率掉落
-- 腐化果实：4 点饥饿 / 6 点饱和（`ItemFood(4, 0.75F)`），附赠 30 秒饥饿、30 秒腐毒、
-  1 点永久扭曲，40% 概率再送 30 秒秘学腐化
-- 六重煤炭 `taint_coal`：腐化木头烧炼得到；也可用 7 个腐化木头 + 任意煤炭/木炭合成 7 个
-  （原作还要一颗贤者之石，本整合包没有等价交换，故省略该催化剂）；作燃料时每次
-  随机 1–2400 tick（`FuelHandler`）
-- 绿宝石碎片 `resource:0`：1 颗绿宝石 ⇄ 9 个碎片；蠹虫必掉 1 个，带抢夺的武器击杀敌对生物
-  按每级 8% 掉（原作绑定的是"剥削"附魔，本移植没有附魔系统，用抢夺代替）
-- 腐血碎片 `resource:2`：击杀**带虚弱 III** 的腐化生物掉落（判定实体注册名或类名含 taint）
-- 暗影玫瑰丛 `rose_bush`：两格高，仅下半掉落；随机刻会在 5×5 范围内缓慢播撒暗影玫瑰，
-  不需要骨粉；**对它使用骨粉**会立刻在周围催生 1–3 朵暗影玫瑰
-- 暗影玫瑰 `ink_flower`：单格花，1 朵可研磨成 2 份暗影墨水；自身也会缓慢向外扩散
-- 暗影墨水 `resource:1`：注册为 `ore:dyeBlack`，可替代墨囊与各模组黑色染料；
-  要素标记为 `Tenebrae`（`Aspect.DARKNESS`）1 点，**不含** `Sensus`，可作黑暗源质来源
+## 协议相关 / Licensing
 
-**杖柄与核心行为**
-- 炼狱杖柄：每 100 tick 自充能，下界补满五种源质要素，任意维度补火焰；持有者免疫燃烧与凋零
-- 腐化杖柄：站在 taint 生物群系时缓慢积累混沌要素
-- 渎神杖柄：25000 vis 契约，每秒补足缺口；每补 1 点有 1/2500 概率换来 1 点永久扭曲
-- 法杖核心:闪烁：看向方块后传送到该方块表面，消耗 3 熵 vis（`wands.blinkRange`
-  默认 128 格，与 1.7.10 源码一致；百科写的 50 不采用）；视线射线在第一个方块处
-  停下，不会穿墙，落点需要两格空间
-  - **升级（核心镶饰台，5 级槽位）**：1 级只给朴素；2 级给地狱火 / 尘嚣 / 朴素；
-    3–5 级按已选升级分化——带地狱火时给潜能 / 朴素 / 增广，带尘嚣时给朴素 / 增广，
-    都没有则只给朴素
-  - **地狱火**：落点 `3 + 1.5×增广` 格内生物受 `3 + 3×潜能` 火焰伤害并被点燃，
-    额外消耗 1 点火 vis
-  - **尘嚣**：落点同范围内的敌对生物被送回施法者原来的位置，额外消耗 1 点秩序 vis
-  - **朴素**：由杖本体结算，每级把消耗系数降低 0.1（`getConsumptionModifier`），
-    百科写的“每级 20%”与原版实现不符，原版同样走这套 10%
+- 本项目遵循 **WTFPL**（Do What The Fuck You Want To Public License），与原作 Forbidden Magic 的授权一致（This project is licensed under the **WTFPL**, same as the original Forbidden Magic by SpitefulFox）
+- 物品贴图移植自原作 Forbidden Magic 资源（Item textures ported from the original Forbidden Magic assets）
+- 运行时依赖 FOREVA（Thaumcraft 4 的 1.12.2 移植）、Baubles、Botania，各自授权适用于对应模组（Runtime dependencies FOREVA, Baubles and Botania retain their own licenses）
+- 原作仓库 / Original repo: [SpitefulFox/ForbiddenMagic](https://github.com/SpitefulFox/ForbiddenMagic)
 
-**创造栏** — 两个：`禁忌魔法：重生`（图标为暴怒之笼，全部非水晶物品）、
-`留影水晶`（图标为已烙印的留影水晶，只放水晶；第一格是空白水晶，之后按
-原模组列表顺序排列 42 种受支持生物）。列表在 `ItemMobCrystal#getSubItems`
-里展开，物种表由 `MobSpecies` 缓存，postInit 时重建一次。
+---
 
-**附魔** — 八个黑暗附魔（`enchants/`），数值与冲突规则逐条对齐原作者 `enchantments/` 包。
-与原作一致：附魔台/铁砧一律不可用（`canApplyAtEnchantingTable` 固定返回 false），
-唯一获取途径是**渗透祭坛**（把要附魔的物品放上渗透矩阵，基座空置即可，反复渗透逐级提升）。
-各附魔每次渗透消耗的要素逐条抄自原作者向 Thaumic Tinkerer 注册的成本表（`DarkEnchantments#hex`）：
-
-| 附魔 | 等级 | 每次渗透要素成本 | 作用对象 | 效果 | 冲突 |
-|---|---|---|---|---|---|
-| 挥霍 Consuming | 1 | 腐化 10 | 镐/铲 | 挖掘掉落匹配 `enchantments.garbageBlocks` ore dict 名单（默认 dirt;sand;gravel;cobblestone;netherrack）的物品直接销毁 | 精准采集 |
-| 炽心 Fiery Core | 4 | 火 5 + 地 5 + 秩序 5 | 避役镐 | 手持无时运时，掉落按 20%+7.5%/级 转化为 `Utils.findSpecialMiningResult` 的特殊产物 | 与时运互斥 |
-| 教育 Educational | 5 | 气 10 + 火 10 + 水 10 + 地 10 + 秩序 15 + 腐化 15 | 武器 | 击杀经验 = 3 × 基础经验 × 等级（原作公式，非百科固定值表）；无抢夺时生效 | 与抢夺/剥削互斥 |
-| 堕落 Corrupting | 1 | 腐化 20 + 火 15 + 地 10 | 镐 | 挖蕴魔石（`blockCustomOre`）1/3 概率，每颗要素碎片变成随机七宗罪碎片 | — |
-| 剥削 Capitalist | 1 | 腐化 50 + 地 30 + 秩序 20 | 武器 | 击杀村民掉绿宝石；击杀敌对生物 3/35 掉绿宝石碎片；目标带抢夺时不触发 | 与抢夺/教育互斥 |
-| 虚空之触 Voidtouched | 1 | 腐化 70 | 避役四件 | 每 10 tick 修 1 点耐久；持有时扭曲 +1（`IWarpingGear.getWarp`） | 与耐久不冲突 |
-| 冲击 Impact | 1 | 腐化 30 + 地 30 | 避役镐/铲 | 破坏时以打击面为准挖 3×3 同类可挖方块，每格扣 1 耐久 | — |
-| 暴怒 Wrath | 5 | 腐化 6 + 火 6 | 武器/斧 | 攻击伤害 +1.25/级 | 与锋利/亡灵杀手/节肢杀手共存 |
-
-**魔导透镜扫描** — 要素表逐条抄自原作者 `DarkAspects`，只注册原作者定义过的：
-
-- 可扫描：七宗罪碎片 ×7（下界 1 + 对应罪孽 2 + 晶体 1，腐化碎片是 腐化 3 + 晶体 1）、
-  饕餮碎片（下界 1 + 饕餮 2 + 晶体 1）、绿宝石碎片（晶体 1）、暗影墨水（黑暗 1）、
-  腐化果实（腐化 2 + 毒素 1）、六重煤炭（腐化 2 + 混沌 2）、马鞭（树木 2 + 布 2 + 野兽 1 +
-  武器 1 + 淫欲 1）、腐化树叶（腐化 1 + 植物 1）、腐化木头（腐化 1 + 树木 3）、
-  腐化木板（树木 1）、腐化石砖（大地 1，对应原作腐化石 meta1）、暗影玫瑰
-  （植物 1 + 生命 1 + 感官 1 + 黑暗 1）
-- 不可扫描（原作者未给要素，与原版行为一致）：全部工具与武器（净化铲、畸变镐、
-  避役四件、啄颅斧、妖魔之叉、水晶/元始笔与墨）、饰品（滋养指环、苦痛项圈）、
-  留影水晶、闪烁核心、杖柄，以及暴怒之笼、奥法蛋糕、下界之星块、腐化树苗/石头、
-  暗影玫瑰丛、腐血碎片
-
-**研究** — 新增 `FORBIDDEN`（伪经）分类，6 个条目，坐标沿用原模组
-
-**配方** — 坩埚、注魔、奥术合成、原版合成共计 25 条
-
-**掉落** — 按原模组规则逐项实现（不再是"下界怪物随机掉任意碎片"）：
-
-| 碎片 | 获取途径 |
-|---|---|
-| 暴怒 | 玩家击杀下界敌对生物；攻击力 / 锋利 / 亡灵杀手提高几率 |
-| 妒忌 | 玩家击杀僵尸猪人 |
-| 傲慢 | 下界有 BOSS 死亡（必掉） |
-| 怠惰 | 下界敌对生物被玩家以外的方式杀死（摔死等） |
-| 贪婪 | 抢夺武器击杀下界敌对生物，或时运镐挖下界石英 |
-| 饕餮 | 下界吃饱（饥饿值满）后再进食；碎片本身可食用，恢复 1 点饥饿 |
-| 欲望 | 下界用马鞭抽打生物（每次抽打判定，不必杀死） |
-| 腐化 | 净化铲挖掘腐化泥土 / 腐化草丛等腐化方块 |
-
-`drops.shardDropRate` 现在只作为总开关（0 = 全部关闭）。
-
-## 未实现
-
-对照原模组 76 个物品/方块、10 个附魔，以下部分未包含：
-
-- 10 个附魔（Consuming / Educational / Wrath / Greedy / Corrupting / Cluster / Impact / Voidtouched 等）
-- 法杖帽（DarkWandCap 系列）
-- 血腥笔与墨、绑定笔与墨（Blood Magic 联动）
-- 水晶笔与墨的"占卜"变体、留影水晶工具组
-- 跨模组联动（Botania / Blood Magic / AM2 / 暮色森林 / Psi）
-- 村民异端职业、血魔法仪式「理智之辩」
-
-原因见下节。
-
-## 实现约束（重要）
-
-1. **FOREVA 的 API 面比 TC4 窄。** `thaumcraft.api` 只暴露了 `ItemsTC`
-   （amber/brain/chunks/ingots/nuggets/plate/primordialPearl/voidSeed 等）和
-   `BlocksTC`（植物与晶体），没有工作台、奥术工作台、注魔祭坛、银木法杖核心。
-   因此配方只能用原版材料 + 自身物品，不能引用 TC 的方块做催化剂。
-2. **`ItemWandCasting` 是 static API，不是实例方法。** 原模组写的
-   `((ItemWandCasting)stack.getItem()).getVis(...)` 在 FOREVA 中不存在；
-   FOREVA 提供的是 `ItemWandCasting.getVis(stack, aspect)` /
-   `setVis(stack, aspect, amount)` / `getMaxVis(stack)`，单位是 centivis（1 vis = 100）。
-3. **刷怪笼没有复用 `MobSpawnerBaseLogic`。** 那个类要求配套 TESR 与包同步，
-   对一个附属模组来说成本过高，这里用普通 `TileEntity + ITickable` 直接
-   `world.spawnEntity`。
-
-## 目录
-
-```
-src/main/java/com/reborn/forbidden/
-  ForbiddenReborn.java      @Mod 入口，注册顺序：aspects → rods → tags/recipes → research
-  Config.java               配置项
-  DarkAspects.java          七宗罪要素 + 原版对象要素挂载
-  registry/                 ModItems / ModBlocks / ModWands / ModCreativeTab / MobSpecies
-  items/                    ItemVariants / ItemShard / ItemMobCrystal
-  blocks/                   BlockWrathCage
-  tiles/                    TileWrathCage（生成逻辑）
-  wands/                    InfernalWandUpdate / TaintedWandUpdate
-  research/                 ModResearch
-  recipes/                  ModRecipes
-  handler/                  MobDropHandler / ImprintHandler（妖魔之叉击杀烙印）
-  client/                   ModelBakery（meta 物品模型绑定）
-tools/gen_assets.py         模型 JSON 与占位贴图生成脚本
-```
-
-## 协议
-
-WTFPL v2，与原模组一致。原始概念与设计归 SpitefulFox，Thaumcraft 归 Azanor。
-
-**贴图直接复用原模组**（`SpitefulFox/ForbiddenMagic` 的
-`assets/forbidden/textures/**`，WTFPL 允许任意复制与再分发），命名映射到本模组
-的资源路径。其中 4 张在原模组中是 1.7.10 的竖向动画条
-（wrath/pride/taint 碎片、tainted_blood_shard），已裁为第一帧 16x16 以适配
-1.12.2 的物品模型管线。
-
-Java 代码全部重写，未复制原模组任何 `.java` 文件。
+*禁忌魔法重生 / Forbidden Magic Reborn — 禁忌知识的钥匙，交给你了。/ The key to forbidden knowledge is yours.*
