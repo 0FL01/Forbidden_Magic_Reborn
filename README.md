@@ -23,12 +23,6 @@ Forbidden Magic Reborn is a revival port of SpitefulFox's classic mod **Forbidde
 
 ## 项目图片 / Screenshots
 
-<!-- 预留位置 / Reserved placeholders -->
-
-| 游戏截图 | In-game screenshot |
-|---|---|
-| *（待添加 / To be added）* | *（待添加 / To be added）* |
-
 ### 物品图鉴 / Item gallery
 
 ![创造物品栏物品总览 Creative inventory overview](pictrue/item1.png)
