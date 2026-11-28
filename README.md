@@ -29,6 +29,18 @@ Forbidden Magic Reborn is a revival port of SpitefulFox's classic mod **Forbidde
 |---|---|
 | *（待添加 / To be added）* | *（待添加 / To be added）* |
 
+### 物品图鉴 / Item gallery
+
+![创造物品栏物品总览 Creative inventory overview](pictrue/item1.png)
+
+![快捷栏 Hotbar](pictrue/item2.png)
+
+### 游戏实拍 / In-game shots
+
+![暴怒之笼 Wrath Cage](pictrue/item3.png)
+
+![腐化之树与暗影玫瑰 Tainted tree and umbral roses](pictrue/item4.png)
+
 ---
 
 ## 已实现物品 / Implemented Items
