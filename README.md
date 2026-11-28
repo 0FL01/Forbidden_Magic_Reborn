@@ -6,7 +6,7 @@
 
 ## 项目介绍 / Introduction
 
-禁忌魔法重生（Forbidden Magic Reborn）是将 SpitefulFox 的经典模组 **禁忌魔法（Forbidden Magic）** 移植到 **Minecraft 1.12.2** 的重生版本。原作基于神秘时代 4（Thaumcraft 4 / 1.7.10），本移植以 **FOREVA**（Thaumcraft 4 的 1.12.2 移植版）为主模组，将禁忌魔法的物品、方块、附魔、研究、植物魔法（Botania）联动等内容逐项按原作者源码核对移植。
+禁忌魔法:涅槃重生（Forbidden Magic Reborn）是将 SpitefulFox 的经典模组 **禁忌魔法（Forbidden Magic）** 移植到 **Minecraft 1.12.2** 的重生版本。原作基于神秘时代 4（Thaumcraft 4 / 1.7.10），本移植以 **FOREVA**（Thaumcraft 4 的 1.12.2 移植版）为主模组，将禁忌魔法的物品、方块、附魔、研究、植物魔法（Botania）联动等内容逐项按原作者源码核对移植。
 
 Forbidden Magic Reborn is a revival port of SpitefulFox's classic mod **Forbidden Magic** to **Minecraft 1.12.2**. The original was built on Thaumcraft 4 (1.7.10); this port targets **FOREVA** (the 1.12.2 Thaumcraft 4 port) as its host mod, and every item, block, enchantment, research entry and Botania crossover was ported line-by-line against the original author's source code.
 
@@ -178,4 +178,4 @@ bash build.sh
 
 ---
 
-*禁忌魔法重生 / Forbidden Magic Reborn — 禁忌知识的钥匙，交给你了。/ The key to forbidden knowledge is yours.*
+*禁忌魔法:涅槃重生 / Forbidden Magic Reborn — 禁忌知识的钥匙，交给你了。/ The key to forbidden knowledge is yours.*
