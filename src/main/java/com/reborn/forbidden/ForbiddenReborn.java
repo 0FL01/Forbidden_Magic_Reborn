@@ -51,6 +51,21 @@ public class ForbiddenReborn implements
     public void preInit(FMLPreInitializationEvent event) {
         LOG.info("[FMR] preInit begin");
 
+        // FOREVA c91e6832 replaced numeric focus upgrades with a named Forge
+        // registry (hard API break). Our blink focus needs it; refuse to load
+        // against an older Thaumcraft jar with a message that says so, instead
+        // of failing later with NoSuchMethodError somewhere in the registry.
+        try {
+            thaumcraft.api.wands.FocusUpgradeType.class
+                    .getMethod("get", net.minecraft.util.ResourceLocation.class);
+        } catch (NoSuchMethodException e) {
+            throw new IllegalStateException(
+                    "[FMR] Thaumcraft jar is too old for Forbidden Magic Reborn 1.1.0+: "
+                            + "the focus-upgrade named registry API (FOREVA c91e6832, issue #29) is missing. "
+                            + "Update Thaumcraft-1.0.0-universal.jar to the release-20261129-c91e683 (or newer) build, "
+                            + "on BOTH the server and every client.", e);
+        }
+
         Config.load(event.getSuggestedConfigurationFile());
         LOG.info("[FMR] config loaded");
 

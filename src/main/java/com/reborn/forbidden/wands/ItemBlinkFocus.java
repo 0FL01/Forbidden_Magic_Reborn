@@ -18,6 +18,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.wands.FocusUpgradeType;
@@ -42,6 +45,13 @@ import java.util.List;
  * The area of both is {@code 3 + 1.5 * enlarge} blocks. Frugal is applied by the
  * wand itself ({@code ItemWandCasting#getConsumptionModifier}), so the focus only
  * has to offer the upgrade.
+ *
+ * <p>Upgrades follow FOREVA's named-registry API (c91e6832): each type is an
+ * immutable {@code forbiddenmagicreborn:hellfire} / {@code pandemonium} key
+ * registered under {@link RegistryEvent.Register FocusUpgradeType}, replacing
+ * the numeric-id era entirely. Saves written by FMR 1.0.9 with dynamically
+ * allocated ids are quarantined by the core as unresolved entries; they are
+ * never reinterpreted as these named upgrades.</p>
  */
 public class ItemBlinkFocus extends ItemFocusBasic {
 
@@ -51,85 +61,39 @@ public class ItemBlinkFocus extends ItemFocusBasic {
     private static final AspectList SWITCH_COST =
             new AspectList().add(Aspect.ENTROPY, 300).add(Aspect.ORDER, 100);
 
+    public static final ResourceLocation HELLFIRE_KEY =
+            new ResourceLocation(ForbiddenReborn.MODID, "hellfire");
+    public static final ResourceLocation PANDEMONIUM_KEY =
+            new ResourceLocation(ForbiddenReborn.MODID, "pandemonium");
+
+    /** Filled during {@link Upgrades#register}; null until then. */
+    public static FocusUpgradeType HELLFIRE;
+    public static FocusUpgradeType PANDEMONIUM;
+
     /**
-     * Upgrade types are created lazily: {@code DarkAspects.NETHER} only exists
-     * after preInit, and this item class may be loaded before that.
+     * Constructs and registers both definitions on the Forge registry. The
+     * {@code infernus} dark aspect must already exist — our dark aspects are
+     * registered in preInit, which runs before this registry event fires.
      */
-    private static final class Upgrades {
-        // The original mod hard-coded ids 9 and 10 — free in TC4 (1.7.10), but
-        // FOREVA's TC6 port already occupies them ("Focus Upgrade id 9 already
-        // occupied. Ignoring."), which silently killed both upgrades. Scan the
-        // types array for free slots instead.
-        //
-        // A scan alone is not enough: the slot can be taken between our scan
-        // and the constructor call (another mod registering concurrently —
-        // seen on CatServer as "Focus upgrade ID 9 is already registered
-        // globally; keeping the existing entry."). The constructor then drops
-        // the new type silently, so verify the array slot after each attempt
-        // and retry on the next free id until the registration sticks.
-        static final int HELLFIRE_ID;
-        static final FocusUpgradeType HELLFIRE;
-        static final int PANDEMONIUM_ID;
-        static final FocusUpgradeType PANDEMONIUM;
-
-        static {
-            int id = firstFreeId(9);
-            FocusUpgradeType hellfire = createHellfire(id);
-            while (!occupies(id, hellfire) && id < 64) {
-                int next = firstFreeId(id + 1);
-                if (next == id) {
-                    break;
-                }
-                id = next;
-                hellfire = createHellfire(id);
-            }
-            HELLFIRE_ID = id;
-            HELLFIRE = hellfire;
-
-            int pid = firstFreeId(HELLFIRE_ID + 1);
-            FocusUpgradeType pandemonium = createPandemonium(pid);
-            while (!occupies(pid, pandemonium) && pid < 64) {
-                int next = firstFreeId(pid + 1);
-                if (next == pid) {
-                    break;
-                }
-                pid = next;
-                pandemonium = createPandemonium(pid);
-            }
-            PANDEMONIUM_ID = pid;
-            PANDEMONIUM = pandemonium;
+    @Mod.EventBusSubscriber(modid = ForbiddenReborn.MODID)
+    public static final class Upgrades {
+        private Upgrades() {
         }
 
-        private static FocusUpgradeType createHellfire(int id) {
-            return new FocusUpgradeType(id,
+        @SubscribeEvent
+        public static void register(RegistryEvent.Register<FocusUpgradeType> event) {
+            HELLFIRE = new FocusUpgradeType(HELLFIRE_KEY,
                     new ResourceLocation(ForbiddenReborn.MODID, "textures/foci/hellfire.png"),
                     "forbiddenmagicreborn.upgrade.hellfire.name",
                     "forbiddenmagicreborn.upgrade.hellfire.text",
                     new AspectList().add(aspect("infernus", Aspect.FIRE), 1));
-        }
-
-        private static FocusUpgradeType createPandemonium(int id) {
-            return new FocusUpgradeType(id,
+            PANDEMONIUM = new FocusUpgradeType(PANDEMONIUM_KEY,
                     new ResourceLocation(ForbiddenReborn.MODID, "textures/foci/pandemonium.png"),
                     "forbiddenmagicreborn.upgrade.pandemonium.name",
                     "forbiddenmagicreborn.upgrade.pandemonium.text",
                     new AspectList().add(Aspect.DARKNESS, 1));
-        }
-
-        private static boolean occupies(int id, FocusUpgradeType type) {
-            FocusUpgradeType[] types = FocusUpgradeType.types;
-            return types != null && id >= 0 && id < types.length && types[id] == type;
-        }
-
-        private static int firstFreeId(int start) {
-            FocusUpgradeType[] types = FocusUpgradeType.types;
-            int size = types == null ? 64 : types.length;
-            for (int id = Math.max(start, 0); id < size; id++) {
-                if (types == null || types[id] == null) {
-                    return id;
-                }
-            }
-            return start;
+            event.getRegistry().register(HELLFIRE);
+            event.getRegistry().register(PANDEMONIUM);
         }
 
         private static Aspect aspect(String tag, Aspect fallback) {
@@ -138,19 +102,27 @@ public class ItemBlinkFocus extends ItemFocusBasic {
         }
     }
 
-    /** Forces the lazy upgrade types to register. Called from the mod self-check. */
+    /** Self-check after registration: both keys must resolve on the registry. */
     public static void initUpgrades() {
-        ForbiddenReborn.LOG.info("[FMR] blink focus upgrades: hellfire id={} (registered={}), pandemonium id={} (registered={})",
-                Upgrades.HELLFIRE_ID, Upgrades.occupies(Upgrades.HELLFIRE_ID, Upgrades.HELLFIRE),
-                Upgrades.PANDEMONIUM_ID, Upgrades.occupies(Upgrades.PANDEMONIUM_ID, Upgrades.PANDEMONIUM));
+        FocusUpgradeType hellfire = FocusUpgradeType.get(HELLFIRE_KEY);
+        FocusUpgradeType pandemonium = FocusUpgradeType.get(PANDEMONIUM_KEY);
+        ForbiddenReborn.LOG.info("[FMR] blink focus upgrades: hellfire key={} (registered={}), pandemonium key={} (registered={})",
+                HELLFIRE_KEY, hellfire != null && hellfire == HELLFIRE,
+                PANDEMONIUM_KEY, pandemonium != null && pandemonium == PANDEMONIUM);
+    }
+
+    private static boolean isUpgraded(ItemStack focus, FocusUpgradeType type) {
+        return type != null && focus != null && !focus.isEmpty()
+                && focus.getItem() instanceof ItemFocusBasic
+                && ((ItemFocusBasic) focus.getItem()).isUpgradedWith(focus, type);
     }
 
     @Override
     public AspectList getVisCost(ItemStack stack) {
-        if (isUpgraded(stack, Upgrades.HELLFIRE)) {
+        if (isUpgraded(stack, HELLFIRE)) {
             return copy(FIRE_COST);
         }
-        if (isUpgraded(stack, Upgrades.PANDEMONIUM)) {
+        if (isUpgraded(stack, PANDEMONIUM)) {
             return copy(SWITCH_COST);
         }
         return copy(COST);
@@ -162,11 +134,6 @@ public class ItemBlinkFocus extends ItemFocusBasic {
             out.add(aspect, list.getAmount(aspect));
         }
         return out;
-    }
-
-    private static boolean isUpgraded(ItemStack focus, FocusUpgradeType type) {
-        return focus != null && !focus.isEmpty() && focus.getItem() instanceof ItemFocusBasic
-                && ((ItemFocusBasic) focus.getItem()).isUpgradedWith(focus, type);
     }
 
     @Override
@@ -186,16 +153,16 @@ public class ItemBlinkFocus extends ItemFocusBasic {
             case 1:
                 return new FocusUpgradeType[]{FocusUpgradeType.frugal};
             case 2:
-                return new FocusUpgradeType[]{Upgrades.HELLFIRE, Upgrades.PANDEMONIUM,
+                return new FocusUpgradeType[]{HELLFIRE, PANDEMONIUM,
                         FocusUpgradeType.frugal};
             case 3:
             case 4:
             case 5:
-                if (isUpgraded(stack, Upgrades.HELLFIRE)) {
+                if (isUpgraded(stack, HELLFIRE)) {
                     return new FocusUpgradeType[]{FocusUpgradeType.potency,
                             FocusUpgradeType.frugal, FocusUpgradeType.enlarge};
                 }
-                if (isUpgraded(stack, Upgrades.PANDEMONIUM)) {
+                if (isUpgraded(stack, PANDEMONIUM)) {
                     return new FocusUpgradeType[]{FocusUpgradeType.frugal, FocusUpgradeType.enlarge};
                 }
                 return new FocusUpgradeType[]{FocusUpgradeType.frugal};
@@ -264,8 +231,8 @@ public class ItemBlinkFocus extends ItemFocusBasic {
                                      ItemStack wandStack, double tx, double ty, double tz,
                                      double oldX, double oldY, double oldZ) {
         ItemStack focus = wand.getFocusItem(wandStack);
-        boolean hellfire = isUpgraded(focus, Upgrades.HELLFIRE);
-        boolean pandemonium = isUpgraded(focus, Upgrades.PANDEMONIUM);
+        boolean hellfire = isUpgraded(focus, HELLFIRE);
+        boolean pandemonium = isUpgraded(focus, PANDEMONIUM);
         if (!hellfire && !pandemonium) {
             return;
         }
