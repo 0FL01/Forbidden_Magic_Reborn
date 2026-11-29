@@ -57,7 +57,15 @@ public class ItemCollarPain extends ItemAmuletVis {
     @Override
     public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
         if (isInCreativeTab(tab)) {
-            items.add(new ItemStack(this));
+            // Vis lives in the item NBT (ItemAmuletVis "Aspects" tag); a bare
+            // ItemStack shows up as all-zero, so pre-fill every primal.
+            ItemStack stack = new ItemStack(this);
+            for (Aspect aspect : Aspect.getPrimalAspects()) {
+                if (aspect != null) {
+                    storeVis(stack, aspect, MAX_PER_ASPECT);
+                }
+            }
+            items.add(stack);
         }
     }
 
