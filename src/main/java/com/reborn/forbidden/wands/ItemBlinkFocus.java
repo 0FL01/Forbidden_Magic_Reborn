@@ -56,17 +56,34 @@ public class ItemBlinkFocus extends ItemFocusBasic {
      * after preInit, and this item class may be loaded before that.
      */
     private static final class Upgrades {
-        static final FocusUpgradeType HELLFIRE = new FocusUpgradeType(9,
+        // The original mod hard-coded ids 9 and 10 — free in TC4 (1.7.10), but
+        // FOREVA's TC6 port already occupies them ("Focus Upgrade id 9 already
+        // occupied. Ignoring."), which silently killed both upgrades. Scan the
+        // types array for the first two empty slots instead.
+        static final int HELLFIRE_ID = firstFreeId(9);
+        static final FocusUpgradeType HELLFIRE = new FocusUpgradeType(HELLFIRE_ID,
                 new ResourceLocation(ForbiddenReborn.MODID, "textures/foci/hellfire.png"),
                 "forbiddenmagicreborn.upgrade.hellfire.name",
                 "forbiddenmagicreborn.upgrade.hellfire.text",
                 new AspectList().add(aspect("infernus", Aspect.FIRE), 1));
 
-        static final FocusUpgradeType PANDEMONIUM = new FocusUpgradeType(10,
+        static final int PANDEMONIUM_ID = firstFreeId(HELLFIRE_ID + 1);
+        static final FocusUpgradeType PANDEMONIUM = new FocusUpgradeType(PANDEMONIUM_ID,
                 new ResourceLocation(ForbiddenReborn.MODID, "textures/foci/pandemonium.png"),
                 "forbiddenmagicreborn.upgrade.pandemonium.name",
                 "forbiddenmagicreborn.upgrade.pandemonium.text",
                 new AspectList().add(Aspect.DARKNESS, 1));
+
+        private static int firstFreeId(int start) {
+            FocusUpgradeType[] types = FocusUpgradeType.types;
+            int size = types == null ? 32 : types.length;
+            for (int id = Math.max(start, 0); id < size; id++) {
+                if (types == null || types[id] == null) {
+                    return id;
+                }
+            }
+            return start;
+        }
 
         private static Aspect aspect(String tag, Aspect fallback) {
             Aspect found = Aspect.getAspect(tag);
@@ -76,8 +93,14 @@ public class ItemBlinkFocus extends ItemFocusBasic {
 
     /** Forces the lazy upgrade types to register. Called from the mod self-check. */
     public static void initUpgrades() {
-        ForbiddenReborn.LOG.info("[FMR] blink focus upgrades: hellfire id={}, pandemonium id={}",
-                Upgrades.HELLFIRE.id, Upgrades.PANDEMONIUM.id);
+        boolean hellfireOk = FocusUpgradeType.types != null
+                && FocusUpgradeType.types.length > Upgrades.HELLFIRE_ID
+                && FocusUpgradeType.types[Upgrades.HELLFIRE_ID] == Upgrades.HELLFIRE;
+        boolean pandemoniumOk = FocusUpgradeType.types != null
+                && FocusUpgradeType.types.length > Upgrades.PANDEMONIUM_ID
+                && FocusUpgradeType.types[Upgrades.PANDEMONIUM_ID] == Upgrades.PANDEMONIUM;
+        ForbiddenReborn.LOG.info("[FMR] blink focus upgrades: hellfire id={} (registered={}), pandemonium id={} (registered={})",
+                Upgrades.HELLFIRE_ID, hellfireOk, Upgrades.PANDEMONIUM_ID, pandemoniumOk);
     }
 
     @Override

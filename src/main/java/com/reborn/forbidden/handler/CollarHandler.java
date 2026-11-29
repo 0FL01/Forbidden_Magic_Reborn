@@ -59,7 +59,11 @@ public final class CollarHandler {
             return;
         }
 
-        int doses = 3 * (int) amount;
+        // /kill and similar effects hit with Float.MAX_VALUE; casting that to
+        // int overflows and the charge loop below would run ~2.1 billion NBT
+        // writes, freezing the server until the watchdog kills it. The collar
+        // only cares about mortal-scale hits, so clamp the counted damage.
+        int doses = 3 * (int) Math.min(amount, 100.0F);
         if (event.getSource().getTrueSource() instanceof EntityPlayer) {
             EntityPlayer dom = (EntityPlayer) event.getSource().getTrueSource();
             int chance = 1;

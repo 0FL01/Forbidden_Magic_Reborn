@@ -286,3 +286,23 @@ enchantment.forbiddenmagicreborn.wrath=Wrath
 item.Wand.tainted.rod=Tainted
 item.Wand.infernal.rod=Infernal
 item.Wand.profane.rod=Profane
+
+# Botania联动 research (names & descriptions, wording from the original SpitefulFox lang)
+tc.research_name.BOTANY=Botany
+tc.research_text.BOTANY=Power sleeps in the earth...
+tc.research_name.ROD_livingwood=Livingwood Wand Core
+tc.research_text.ROD_livingwood=Botanical vis storage
+tc.research_name.ROD_dreamwood_staff=Dreamwood Staff
+tc.research_text.ROD_dreamwood_staff=Sweet dreams are made of these
+tc.research_name.CAP_manasteel=Manasteel Caps
+tc.research_text.CAP_manasteel=The secret of mana
+tc.research_name.CAP_elementium=Elementium Caps
+tc.research_text.CAP_elementium=Eco Friendly Wand Caps
+tc.research_name.CAP_terrasteel=Terrasteel Caps
+tc.research_text.CAP_terrasteel=Completion!
+tc.research_name.WHISPERWEED=Whisperweed
+tc.research_text.WHISPERWEED=Dubbed, not Subbed
+tc.research_name.EUCLIDAISY=Euclidaisy
+tc.research_text.EUCLIDAISY=Mai waifu's power level is over 9000 in the name of the moon! Believe it!
+tc.research_name.TAINTHISTLE=Tainthistle
+tc.research_text.TAINTHISTLE=It won't clean up your empty pocky containers

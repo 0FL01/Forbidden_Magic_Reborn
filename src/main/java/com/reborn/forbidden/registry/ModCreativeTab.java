@@ -34,4 +34,16 @@ public class ModCreativeTab extends CreativeTabs {
         ItemStack stack = icon == null ? null : icon.get();
         return stack == null ? ItemStack.EMPTY : stack;
     }
+
+    /**
+     * Without this the tab only *paints* the search-box graphic from
+     * item_search.png — GuiContainerCreative never creates the text field, so
+     * nothing can be typed into it. With it, the vanilla search field appears
+     * and filters this tab's items by tooltip text (Chinese and English both
+     * work, since tooltips are localized).
+     */
+    @Override
+    public boolean hasSearchBar() {
+        return true;
+    }
 }

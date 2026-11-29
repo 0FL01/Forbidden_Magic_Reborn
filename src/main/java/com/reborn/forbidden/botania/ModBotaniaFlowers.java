@@ -53,39 +53,58 @@ public final class ModBotaniaFlowers {
         BotaniaAPI.addSubTileToCreativeMenu("tainthistle");
     }
 
+    /** Botania 1.12.2 rune metas, verified against ItemRune's lang keys. */
+    private static final int RUNE_WATER = 0, RUNE_FIRE = 1, RUNE_EARTH = 2, RUNE_AIR = 3,
+            RUNE_SPRING = 4, RUNE_SUMMER = 5, RUNE_AUTUMN = 6, RUNE_WINTER = 7,
+            RUNE_MANA = 8, RUNE_LUST = 9, RUNE_GLUTTONY = 10, RUNE_GREED = 11,
+            RUNE_SLOTH = 12, RUNE_WRATH = 13, RUNE_ENVY = 14, RUNE_PRIDE = 15;
+
     /** Flower recipes + research: postInit, once the Thaumcraft research exists. */
     public static void registerRecipes() {
         if (!Loader.isModLoaded("botania")) {
             return;
         }
 
+        // Research ALWAYS registers, even when a recipe component lookup fails —
+        // the previous all-or-nothing guard silently swallowed the three
+        // thaumonomicon entries along with the recipes.
+        registerFlowerResearch();
+
+        // --- recipe components, diagnosed individually -----------------------
         ItemStack pinkPetal = petal(6);
         ItemStack grayPetal = petal(7);
         ItemStack purplePetal = petal(10);
-        ItemStack terrasteel = ModBotanyWands.botaniaItem("terrasteel");
-        ItemStack pixieDust = ModBotanyWands.botaniaItem("pixieDust");
+        ItemStack terrasteel = ModBotanyWands.botaniaMaterial("terrasteel");
+        ItemStack pixieDust = ModBotanyWands.botaniaMaterial("pixieDust");
         ItemStack quicksilver = thaumResource(3);           // FOREVA meta for quicksilver
         ItemStack knowledgeFragment = thaumResource(9);
         ItemStack amber = thaumResource(6);
         ItemStack taintTendril = thaumResource(12);
-        ItemStack runeWrath = rune(12);
-        ItemStack runeWinter = rune(11);
-        ItemStack runeGluttony = rune(14);
-        ItemStack runeAutumn = rune(10);
-        ItemStack runeSpring = rune(8);
+        ItemStack runeWrath = rune(RUNE_WRATH);
+        ItemStack runeWinter = rune(RUNE_WINTER);
+        ItemStack runeGluttony = rune(RUNE_GLUTTONY);
+        ItemStack runeAutumn = rune(RUNE_AUTUMN);
+        ItemStack runeSpring = rune(RUNE_SPRING);
 
-        if (pinkPetal.isEmpty() || grayPetal.isEmpty() || purplePetal.isEmpty()
-                || terrasteel.isEmpty() || pixieDust.isEmpty() || quicksilver.isEmpty()
-                || knowledgeFragment.isEmpty() || amber.isEmpty() || taintTendril.isEmpty()
-                || runeWrath.isEmpty() || runeWinter.isEmpty() || runeGluttony.isEmpty()
-                || runeAutumn.isEmpty() || runeSpring.isEmpty()) {
-            ForbiddenReborn.LOG.warn("[FMR] Botania flower recipes skipped: expected items missing");
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        if (pinkPetal.isEmpty()) missing.add("botania:petal meta 6 (pink)");
+        if (grayPetal.isEmpty()) missing.add("botania:petal meta 7 (gray)");
+        if (purplePetal.isEmpty()) missing.add("botania:petal meta 10 (purple)");
+        if (terrasteel.isEmpty()) missing.add("botania:terrasteel (manaresource meta 4)");
+        if (pixieDust.isEmpty()) missing.add("botania:pixieDust (manaresource meta 8)");
+        if (quicksilver.isEmpty()) missing.add("thaum itemResource meta 3 (quicksilver)");
+        if (knowledgeFragment.isEmpty()) missing.add("thaum itemResource meta 9 (knowledge fragment)");
+        if (amber.isEmpty()) missing.add("thaum itemResource meta 6 (amber)");
+        if (taintTendril.isEmpty()) missing.add("thaum itemResource meta 12 (taint tendril)");
+        if (runeWrath.isEmpty() || runeWinter.isEmpty() || runeGluttony.isEmpty()
+                || runeAutumn.isEmpty() || runeSpring.isEmpty()) missing.add("botania:rune");
+
+        if (!missing.isEmpty()) {
+            ForbiddenReborn.LOG.warn("[FMR] Botania flower recipes skipped, missing components: {}",
+                    String.join(", ", missing));
             return;
         }
 
-        // --- whisperweed: shapeless arcane craft, original component set ------
-        // (the original's FMResource meta 6 stack was broken; knowledge fragment
-        // and amber are the 1.12.2 equivalents of what the original referenced)
         ItemStack whisperFlower = specialFlower("whisperweed");
         ThaumcraftApi.addShapelessArcaneCraftingRecipe("WHISPERWEED", whisperFlower,
                 sixPrimals(10),
@@ -96,13 +115,6 @@ public final class ModBotaniaFlowers {
                 grayPetal.copy(),
                 purplePetal.copy(),
                 runeGluttony.copy());
-        new ResearchItem("WHISPERWEED", ModResearch.CATEGORY,
-                new AspectList().add(Aspect.PLANT, 8).add(Aspect.MIND, 10).add(Aspect.SENSES, 4),
-                -4, 5, 1, whisperFlower)
-                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.WHISPERWEED.1"))
-                .setParents("BOTANY")
-                .setConcealed()
-                .registerResearchItem();
 
         // --- euclidaisy: infusion, original components (TC resource 14 was the
         // 1.7.10 quicksilver, FOREVA meta 3; the broken resource meta 6 stack
@@ -113,13 +125,6 @@ public final class ModBotaniaFlowers {
                 pinkPetal.copy(),
                 new ItemStack[] { quicksilver.copy(), terrasteel.copy(), pixieDust.copy(),
                         pinkPetal.copy(), pinkPetal.copy(), runeWrath.copy(), runeWinter.copy() });
-        new ResearchItem("EUCLIDAISY", ModResearch.CATEGORY,
-                new AspectList().add(Aspect.PLANT, 8).add(Aspect.MAGIC, 4).add(Aspect.AURA, 12),
-                -3, 5, 2, euclidFlower)
-                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.EUCLIDAISY.1"))
-                .setParents("BOTANY", "INFUSION")
-                .setConcealed()
-                .registerResearchItem();
 
         // --- tainthistle: infusion, original components -----------------------
         ItemStack thistleFlower = specialFlower("tainthistle");
@@ -129,15 +134,49 @@ public final class ModBotaniaFlowers {
                 taintTendril.copy(),
                 new ItemStack[] { purplePetal.copy(), purplePetal.copy(), purplePetal.copy(),
                         runeAutumn.copy(), runeSpring.copy() });
+
+        ForbiddenReborn.LOG.info("[FMR] Botania mystery flower recipes registered");
+    }
+
+    /**
+     * Thaumonomicon entries for the three flowers. Independent of the recipe
+     * components so the research tree never silently disappears again.
+     */
+    private static void registerFlowerResearch() {
+        ItemStack whisperIcon = specialFlower("whisperweed");
+        ItemStack euclidIcon = specialFlower("euclidaisy");
+        ItemStack thistleIcon = specialFlower("tainthistle");
+
+        new ResearchItem("WHISPERWEED", ModResearch.CATEGORY,
+                new AspectList().add(Aspect.PLANT, 8).add(Aspect.MIND, 10).add(Aspect.SENSES, 4),
+                -4, 5, 1, fallbackIcon(whisperIcon))
+                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.WHISPERWEED.1"))
+                .setParents("BOTANY")
+                .setConcealed()
+                .registerResearchItem();
+
+        new ResearchItem("EUCLIDAISY", ModResearch.CATEGORY,
+                new AspectList().add(Aspect.PLANT, 8).add(Aspect.MAGIC, 4).add(Aspect.AURA, 12),
+                -3, 5, 2, fallbackIcon(euclidIcon))
+                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.EUCLIDAISY.1"))
+                .setParents("BOTANY", "INFUSION")
+                .setConcealed()
+                .registerResearchItem();
+
         new ResearchItem("TAINTHISTLE", ModResearch.CATEGORY,
                 new AspectList().add(Aspect.PLANT, 8).add(Aspect.TAINT, 10).add(Aspect.MAGIC, 4),
-                -2, 5, 2, thistleFlower)
+                -2, 5, 2, fallbackIcon(thistleIcon))
                 .setPages(new ResearchPage("forbiddenmagicreborn.research_page.TAINTHISTLE.1"))
                 .setParents("BOTANY", "INFUSION")
                 .setConcealed()
                 .registerResearchItem();
 
-        ForbiddenReborn.LOG.info("[FMR] Botania mystery flowers registered");
+        ForbiddenReborn.LOG.info("[FMR] Botania mystery flower research registered");
+    }
+
+    /** Never hand the thaumonomicon an empty icon stack — fall back to a book. */
+    private static ItemStack fallbackIcon(ItemStack stack) {
+        return stack.isEmpty() ? new ItemStack(net.minecraft.init.Items.WRITABLE_BOOK) : stack;
     }
 
     private static AspectList sixPrimals(int each) {
@@ -147,7 +186,12 @@ public final class ModBotaniaFlowers {
     }
 
     private static ItemStack specialFlower(String type) {
+        // Special flowers resolve via their ItemBlock; on CatServer dedicated
+        // servers the registry key is lowercased, so retry lowercase.
         net.minecraft.item.Item flower = net.minecraft.item.Item.getByNameOrId("botania:specialFlower");
+        if (flower == null) {
+            flower = net.minecraft.item.Item.getByNameOrId("botania:specialflower");
+        }
         if (flower == null) {
             return ItemStack.EMPTY;
         }

@@ -29,7 +29,8 @@ import org.apache.logging.log4j.Logger;
         dependencies = "required-after:thaumcraft",
         acceptedMinecraftVersions = "[1.12.2]"
 )
-public class ForbiddenReborn {
+public class ForbiddenReborn implements
+        zone.rong.mixinbooter.ILateMixinLoader {
 
     public static final String MODID = "forbiddenmagicreborn";
     public static final String NAME = "Forbidden Magic: Reborn";
@@ -39,6 +40,12 @@ public class ForbiddenReborn {
 
     @Mod.Instance(MODID)
     public static ForbiddenReborn instance;
+
+    @Override
+    public java.util.List<String> getMixinConfigs() {
+        // MixinBooter (bundled in this pack) applies our client mixin config.
+        return java.util.Collections.singletonList("forbiddenmagicreborn.mixins.json");
+    }
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -141,9 +148,13 @@ public class ForbiddenReborn {
         LOG.info("[FMR] research registered, categories={}",
                 thaumcraft.api.research.ResearchCategories.researchCategories.size());
 
-        LOG.info("[FMR] imprinting crystals: {} species accepted (allowAllMobs={}), tab={}",
-                MobSpecies.spawnable().size(), Config.allowAllMobs,
-                ModItems.MOB_CRYSTAL_TAB.getTranslationKey());
+        // NOTE: never call CreativeTabs label methods here. Both
+        // getTranslatedTabLabel() (@SideOnly CLIENT) and getTabLabel() are
+        // stripped/absent on a dedicated-server jar (CatServer crashes with
+        // NoSuchMethodError func_78024_c / func_78013_b at this exact line),
+        // and this log line is informational only.
+        LOG.info("[FMR] imprinting crystals: {} species accepted (allowAllMobs={})",
+                MobSpecies.spawnable().size(), Config.allowAllMobs);
 
         // Touching the focus registers its custom upgrade types (hellfire /
         // pandemonium) with FocusUpgradeType.types; the focal manipulator reads

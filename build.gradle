@@ -23,6 +23,10 @@ sourceCompatibility = targetCompatibility = '1.8'
 compileJava {
     sourceCompatibility = targetCompatibility = '1.8'
     options.encoding = 'UTF-8'
+    // No annotation processors: the mixin AP (which generates the refmap) is
+    // not available offline, and our mixin uses literal SRG names with
+    // remap = false instead.
+    options.compilerArgs << '-proc:none'
 }
 
 minecraft {
@@ -48,6 +52,11 @@ dependencies {
     // Compile-only stubs for the baubles API. The real classes ship inside the
     // Baubles / BaublesEX jar at runtime, so nothing here is packaged.
     compileOnly files('libs/baubles-stub.jar')
+
+    // MixinBooter API (ILateMixinLoader) + sponge mixin annotations for the
+    // creative-search pinyin mixin. The jar is already in the player's mods
+    // folder, so this is compile-time only.
+    compileOnly files('libs/mixinbooter-12.5.jar')
 }
 
 processResources {

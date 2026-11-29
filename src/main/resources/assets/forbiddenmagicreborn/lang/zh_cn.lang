@@ -288,3 +288,23 @@ enchantment.forbiddenmagicreborn.wrath=暴怒
 item.Wand.tainted.rod=腐化
 item.Wand.infernal.rod=炼狱
 item.Wand.profane.rod=亵渎
+
+# 植物魔法联动研究（名称与描述，文案遵照原作 SpitefulFox 版）
+tc.research_name.BOTANY=植物学
+tc.research_text.BOTANY=沉睡在大地中的力量……
+tc.research_name.ROD_livingwood=活力木杖杆
+tc.research_text.ROD_livingwood=植物魔力的vis储存
+tc.research_name.ROD_dreamwood_staff=梦之木手杖
+tc.research_text.ROD_dreamwood_staff=甜梦正是由这些织成
+tc.research_name.CAP_manasteel=魔力钢杖端
+tc.research_text.CAP_manasteel=圣剑传说（Mana 的秘密）
+tc.research_name.CAP_elementium=元素钢杖端
+tc.research_text.CAP_elementium=环保型杖端
+tc.research_name.CAP_terrasteel=泰拉钢杖端
+tc.research_text.CAP_terrasteel=圆满完成！
+tc.research_name.WHISPERWEED=细语草
+tc.research_text.WHISPERWEED=有配音，没字幕
+tc.research_name.EUCLIDAISY=欧氏菊
+tc.research_text.EUCLIDAISY=以月亮之名，我的妻子的战斗力超过 9000！相信吧！
+tc.research_name.TAINTHISTLE=腐化蓟
+tc.research_text.TAINTHISTLE=它可不会帮你收拾空的饼干盒

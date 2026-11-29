@@ -31,11 +31,16 @@ public final class ModelBakery {
         // filled before the bake. Gated so the class is never loaded without
         // Botania present.
         if (net.minecraftforge.fml.common.Loader.isModLoaded("botania")) {
+            // Mirrors ExtraBotany's proven pattern (verified working in this
+            // pack): blockstate + textures live in the BOTANIA domain, the
+            // blockstate defines normal (cross) and inventory (item) variants.
+            // The MRL must resolve through a blockstate json, not a raw model
+            // path — Botania bakes these as dependencies via
+            // ModelLoaderRegistry.getModelOrMissing.
             for (String flower : new String[] {"whisperweed", "euclidaisy", "tainthistle"}) {
                 vazkii.botania.api.BotaniaAPIClient.registerSubtileModel(flower,
-                        new ModelResourceLocation(ForbiddenReborn.MODID + ":block/flower/" + flower),
-                        new ModelResourceLocation(ForbiddenReborn.MODID + ":item/flower/" + flower,
-                                "inventory"));
+                        new ModelResourceLocation("botania:" + flower, "normal"),
+                        new ModelResourceLocation("botania:" + flower, "inventory"));
             }
         }
 
