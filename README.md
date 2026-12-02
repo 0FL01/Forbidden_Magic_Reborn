@@ -184,4 +184,15 @@ bash build.sh
 
 ---
 
+## 模组归属与开发者 / Ownership & Developers
+
+- **SpitefulFox** — 原模组 **Forbidden Magic** 的拥有者（Owner of the original **Forbidden Magic**）：[MC百科作者页](https://www.mcmod.cn/author/21674.html)
+- **Eternal__love** — 本模组（Forbidden Magic Reborn）的开发者（Developer of this mod, Forbidden Magic Reborn）：[MC百科用户中心](https://center.mcmod.cn/836358/)
+
+本模组允许被任何人搬运至其他平台，如 MC百科、CurseForge、Modrinth 等（This mod may be reposted by anyone to other platforms such as MC百科 / mcmod.cn, CurseForge, Modrinth, etc.）
+
+现已给予授权搬运至 MC百科的账号 ID 为 **836358**，开发者资质邮箱认证 **2330940045@qq.com**（Reposting authorization on MC百科 / mcmod.cn has been granted to account ID **836358**, with developer identity verified via email **2330940045@qq.com**）
+
+---
+
 *禁忌魔法:涅槃重生 / Forbidden Magic Reborn — 禁忌知识的钥匙，交给你了。/ The key to forbidden knowledge is yours.*
