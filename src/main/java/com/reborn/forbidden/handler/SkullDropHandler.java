@@ -48,8 +48,9 @@ public final class SkullDropHandler {
         if (!(killer instanceof EntityPlayer)) {
             return;
         }
-        ItemStack weapon = ((EntityPlayer) killer).getHeldItemMainhand();
-        if (weapon.isEmpty() || !(weapon.getItem() instanceof ItemSkullAxe)) {
+        EntityPlayer player = (EntityPlayer) killer;
+        if (!(player.getHeldItemMainhand().getItem() instanceof ItemSkullAxe)
+                && !(player.getHeldItemOffhand().getItem() instanceof ItemSkullAxe)) {
             return;
         }
         ItemStack head = headOf(victim);

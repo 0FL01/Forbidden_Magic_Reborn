@@ -9,7 +9,6 @@ run/
 
 # third-party jars (compile-only; see README)
 libs/*
-!libs/baubles-stub.jar
 
 # IDE files
 .idea/

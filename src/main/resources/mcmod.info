@@ -11,6 +11,6 @@
   "credits": "Concept and original design: SpitefulFox (WTFPL). Thaumcraft: Azanor. 1.12.2 port: 0FL01.",
   "logoFile": "",
   "screenshots": [],
-  "dependencies": ["thaumcraft"]
+  "dependencies": ["thaumcraft", "baubles", "mixinbooter"]
 }
 ]

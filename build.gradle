@@ -1,7 +1,5 @@
 // Forbidden Magic: Reborn — Thaumcraft 4 (1.12.2 / FOREVA) addon
-// Toolchain: JDK 8 + Gradle 4.10.3 + ForgeGradle 3.0.197
-// The local ForgeGradle cache on this machine is FG3, and the 1.12.2 userdev
-// output lives in minecraft_user_repo, so FG3 reuses it without re-downloading.
+// Toolchain: JDK 8, Gradle 5.6.4, ForgeGradle 3.0.197
 
 buildscript {
     repositories {
@@ -23,9 +21,7 @@ sourceCompatibility = targetCompatibility = '1.8'
 compileJava {
     sourceCompatibility = targetCompatibility = '1.8'
     options.encoding = 'UTF-8'
-    // No annotation processors: the mixin AP (which generates the refmap) is
-    // not available offline, and our mixin uses literal SRG names with
-    // remap = false instead.
+    // The creative search redirect names both its MCP and SRG targets explicitly.
     options.compilerArgs << '-proc:none'
 }
 
@@ -35,28 +31,32 @@ minecraft {
 }
 
 repositories {
-    maven { url = 'https://maven.minecraftforge.net/' }
+    ivy {
+        def forevaRelease = 'https://github.com/0FL01/Thaumcraft-4.2-FOREVA/releases/download/release-20261129-c91e683/'
+        url = file('libs/Thaumcraft-1.0.0-universal.jar').isFile() ? file('libs').toURI() : uri(forevaRelease)
+        patternLayout { artifact '[artifact]-[revision]-universal.[ext]' }
+        metadataSources { artifact() }
+        content { includeVersion 'foreva', 'Thaumcraft', '1.0.0' }
+    }
+    maven {
+        url 'https://www.cursemaven.com/'
+        content {
+            includeVersion 'curse.maven', 'botania-225643', '3330934'
+            includeVersion 'curse.maven', 'baubles-227083', '2518667'
+        }
+    }
+    maven {
+        url 'https://maven.cleanroommc.com/'
+        content { includeGroup 'zone.rong' }
+    }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
-
-    // Foreva's Thaumcraft 4 port. fg.deobf remaps the SRG names inside the jar
-    // to MCP stable_39 so thaumcraft.api.* and inherited MC members resolve.
-    implementation fg.deobf(files('libs/Thaumcraft-1.0.0-universal.jar'))
-
-    // Botania, compile-time only (mana drain API + recipe registration). The
-    // runtime jar lives in the player's mods folder.
-    implementation fg.deobf(files('libs/Botania-1.12.2-r1.10-364.4.jar'))
-
-    // Compile-only stubs for the baubles API. The real classes ship inside the
-    // Baubles / BaublesEX jar at runtime, so nothing here is packaged.
-    compileOnly files('libs/baubles-stub.jar')
-
-    // MixinBooter API (ILateMixinLoader) + sponge mixin annotations for the
-    // creative-search pinyin mixin. The jar is already in the player's mods
-    // folder, so this is compile-time only.
-    compileOnly files('libs/mixinbooter-12.5.jar')
+    implementation fg.deobf('foreva:Thaumcraft:1.0.0')
+    implementation fg.deobf('curse.maven:botania-225643:3330934')
+    implementation fg.deobf('curse.maven:baubles-227083:2518667')
+    implementation 'zone.rong:mixinbooter:12.5@jar'
 }
 
 processResources {

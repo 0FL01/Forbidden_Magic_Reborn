@@ -159,14 +159,14 @@ public final class MobSpecies {
 
     public static List<EntityEntry> spawnable() {
         ensure();
-        return cache;
+        return cache == null ? Collections.emptyList() : cache;
     }
 
     public static boolean isSpawnable(EntityEntry entry) {
         ensure();
         return entry != null
                 && entry.getRegistryName() != null
-                && cacheIds.contains(entry.getRegistryName());
+                && cacheIds != null && cacheIds.contains(entry.getRegistryName());
     }
 
     /**
@@ -181,7 +181,7 @@ public final class MobSpecies {
         if (BOSS_BLACKLIST.contains(id) || isBoss(entry.getEntityClass())) {
             return false;
         }
-        if (!Config.allowAllMobs && !WHITELIST.contains(id)) {
+        if (!Config.allowAllMobs && !isDefaultSpecies(entry)) {
             return false;
         }
         if (!isRespawnable(entry.getEntityClass())) {
@@ -191,6 +191,10 @@ public final class MobSpecies {
             return false;
         }
         return true;
+    }
+
+    public static boolean isDefaultSpecies(EntityEntry entry) {
+        return WHITELIST.contains(entry.getRegistryName().toString().toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -236,8 +240,6 @@ public final class MobSpecies {
         }
         if (ForgeRegistries.ENTITIES.getValuesCollection().isEmpty()) {
             // Registries are not populated yet - do not freeze an empty result.
-            cache = Collections.emptyList();
-            cacheIds = Collections.emptySet();
             return;
         }
         List<EntityEntry> list = new ArrayList<>();

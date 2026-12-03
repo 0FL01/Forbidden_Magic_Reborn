@@ -25,7 +25,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class GuiContainerCreativeMixin {
 
     @Redirect(
-            method = "func_147053_i", // updateCreativeSearch
+            method = {"func_147053_i", "updateCreativeSearch"},
+            require = 0,
             at = @At(
                     value = "INVOKE",
                     target = "Ljava/lang/String;contains(Ljava/lang/CharSequence;)Z",

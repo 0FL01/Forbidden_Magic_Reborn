@@ -35,8 +35,6 @@ import java.util.Random;
 @Mod.EventBusSubscriber(modid = ForbiddenReborn.MODID)
 public final class EnchantHandler {
 
-    private static final Random RAND = new Random();
-
     private EnchantHandler() {
     }
 
@@ -139,7 +137,7 @@ public final class EnchantHandler {
             event.getDrops().add(new EntityItem(event.getEntityLiving().world,
                     event.getEntityLiving().posX, event.getEntityLiving().posY + 0.5D,
                     event.getEntityLiving().posZ, new ItemStack(Items.EMERALD)));
-        } else if (RAND.nextInt(35) < 3) {
+        } else if (event.getEntityLiving().world.rand.nextInt(35) < 3) {
             event.getDrops().add(new EntityItem(event.getEntityLiving().world,
                     event.getEntityLiving().posX, event.getEntityLiving().posY + 0.5D,
                     event.getEntityLiving().posZ,

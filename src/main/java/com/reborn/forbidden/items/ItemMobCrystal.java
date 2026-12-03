@@ -14,6 +14,10 @@ import net.minecraft.util.text.translation.I18n;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /**
  * Imprinting crystal. Metadata only distinguishes blank (0) from imprinted (1);
  * the species lives in NBT as a registry id.
@@ -31,6 +35,7 @@ public class ItemMobCrystal extends ItemVariants {
 
     private static final String TAG_SPECIES = "Species";
     private static final String TAG_DISPLAY = "Display";
+    private static final Pattern SPECIES_ID = Pattern.compile("(?:([a-z0-9_.-]+):)?([a-z0-9_./-]+)");
 
     public ItemMobCrystal() {
         super(2);
@@ -99,9 +104,20 @@ public class ItemMobCrystal extends ItemVariants {
         if (tag == null || !tag.hasKey(TAG_SPECIES, 8)) {
             return null;
         }
-        ResourceLocation id = new ResourceLocation(tag.getString(TAG_SPECIES));
+        ResourceLocation id = parseSpeciesId(tag.getString(TAG_SPECIES));
+        if (id == null) {
+            return null;
+        }
         EntityEntry entry = ForgeRegistries.ENTITIES.getValue(id);
         return MobSpecies.isSpawnable(entry) ? entry : null;
+    }
+
+    private static ResourceLocation parseSpeciesId(String value) {
+        Matcher match = SPECIES_ID.matcher(value.toLowerCase(Locale.ROOT));
+        if (!match.matches()) {
+            return null;
+        }
+        return new ResourceLocation(match.group(1) == null ? "minecraft" : match.group(1), match.group(2));
     }
 
     @SuppressWarnings("unchecked")
@@ -147,7 +163,7 @@ public class ItemMobCrystal extends ItemVariants {
 
     /**
      * Blank first, then one entry per supported species. Only this item's own tab
-     * lists the full set; the search tab stays untouched.
+     * lists the full set; the search tab lists the blank crystal once.
      */
     @Override
     public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
@@ -155,6 +171,9 @@ public class ItemMobCrystal extends ItemVariants {
             return;
         }
         items.add(blank());
+        if (tab == CreativeTabs.SEARCH) {
+            return;
+        }
         for (EntityEntry entry : MobSpecies.spawnable()) {
             items.add(of(entry));
         }

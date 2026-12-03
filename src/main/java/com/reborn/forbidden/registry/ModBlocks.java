@@ -91,7 +91,7 @@ public final class ModBlocks {
         if (block == null) {
             return;
         }
-        ItemBlock itemBlock = new ItemBlock(block);
+        ItemBlock itemBlock = block == taintStone ? new BlockTaintStone.StoneItem(block) : new ItemBlock(block);
         itemBlock.setRegistryName(block.getRegistryName());
         // ItemBlock defaults to the block's tab (BUILDING_BLOCKS); pull it into ours.
         itemBlock.setCreativeTab(ModItems.TAB);

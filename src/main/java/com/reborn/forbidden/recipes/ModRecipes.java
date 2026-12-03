@@ -125,7 +125,7 @@ public final class ModRecipes {
                 'S', new ItemStack(Blocks.STONE), 'X', "resourceTaint");
         RECIPES.put("TaintStone", taintStone);
 
-        RECIPES.put("TaintBrick", shaped("taint_bricks", new ItemStack(ModBlocks.taintStone, 4, 1),
+        RECIPES.put("TaintBrick", shaped("taint_bricks", new ItemStack(ModBlocks.taintBrick, 4),
                 "##", "##", '#', new ItemStack(ModBlocks.taintStone, 1, 0)));
     }
 
@@ -195,6 +195,14 @@ public final class ModRecipes {
 
         // Collar of Pain (original SUBCOLLAR; lust gated).
         if (Config.lustAspect) {
+            RECIPES.put("WandRodProfane", ThaumcraftApi.addInfusionCraftingRecipe("ROD_profane",
+                    new ItemStack(ModItems.wandCore, 1, ModItems.CORE_PROFANE), 5,
+                    new AspectList().add(DarkAspects.NETHER, 24).add(DarkAspects.LUST, 16).add(Aspect.MAGIC, 12),
+                    new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0),
+                    new ItemStack[]{shard(ModItems.SHARD_LUST), new ItemStack(Items.PAPER),
+                            shard(ModItems.SHARD_LUST), new ItemStack(Blocks.SOUL_SAND),
+                            new ItemStack(ConfigItems.itemResource, 1, 14)}));
+
             InfusionRecipe subCollar = ThaumcraftApi.addInfusionCraftingRecipe("SUBCOLLAR",
                     new ItemStack(ModItems.collarPain), 1,
                     new AspectList().add(DarkAspects.LUST, 8).add(Aspect.TRAP, 8)

@@ -64,11 +64,10 @@ public final class MobDropHandler {
         }
         boolean nether = victim.world.provider.getDimension() == -1;
         Entity killer = event.getSource().getTrueSource();
-        float rand = victim.world.rand.nextFloat();
 
         // Sloth: anything in the Nether that was not killed by a player.
         if (nether && victim instanceof IMob && !(killer instanceof EntityPlayer)
-                && rand < SLOTH_CHANCE) {
+                && victim.world.rand.nextFloat() < SLOTH_CHANCE) {
             addDrop(event, ModItems.SHARD_SLOTH);
         }
 
@@ -77,7 +76,7 @@ public final class MobDropHandler {
             addDrop(event, ModItems.SHARD_PRIDE);
         }
 
-        if (!(killer instanceof EntityPlayer)) {
+        if (!(killer instanceof EntityPlayer) || !event.isRecentlyHit()) {
             return;
         }
         EntityPlayer player = (EntityPlayer) killer;
@@ -85,20 +84,20 @@ public final class MobDropHandler {
         int looting = EnchantmentHelper.getEnchantmentLevel(Enchantments.LOOTING, weapon);
 
         // Envy: pigmen killed by the player.
-        if (victim instanceof EntityPigZombie && rand < ENVY_CHANCE) {
+        if (victim instanceof EntityPigZombie && victim.world.rand.nextFloat() < ENVY_CHANCE) {
             addDrop(event, ModItems.SHARD_ENVY);
         }
 
         // Tainted blood: a tainted mob killed while under Weakness III.
         PotionEffect weakness = victim.getActivePotionEffect(MobEffects.WEAKNESS);
         // Original roll: only half of the qualifying kills drop the shard.
-        if (isTainted(victim) && weakness != null && weakness.getAmplifier() >= 2 && rand < 0.50F) {
+        if (isTainted(victim) && weakness != null && weakness.getAmplifier() >= 2 && victim.world.rand.nextFloat() < 0.50F) {
             addDrop(event, new ItemStack(ModItems.resource, 1, ModItems.RES_TAINTED_BLOOD));
         }
 
         // Emerald fragment from silverfish, the original split: a frequent roll
         // in extreme hills, a rare roll everywhere else.
-        if (victim instanceof EntitySilverfish && event.isRecentlyHit()
+        if (victim instanceof EntitySilverfish
                 && !(event.getSource().getTrueSource() instanceof net.minecraftforge.common.util.FakePlayer)) {
             boolean extremeHills = victim.world.getBiome(victim.getPosition()) == Biomes.EXTREME_HILLS;
             boolean drop = extremeHills
@@ -123,7 +122,7 @@ public final class MobDropHandler {
                 chance += EnchantmentHelper.getEnchantmentLevel(Enchantments.SMITE, weapon) * 0.02F;
             }
         }
-        if (rand < Math.min(0.6F, chance)) {
+        if (victim.world.rand.nextFloat() < Math.min(0.6F, chance)) {
             addDrop(event, ModItems.SHARD_WRATH);
         }
 

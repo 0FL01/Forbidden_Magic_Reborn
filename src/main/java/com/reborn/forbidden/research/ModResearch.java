@@ -77,15 +77,6 @@ public final class ModResearch {
                 .setRound()
                 .registerResearchItem();
 
-        new ResearchItem("ROD_profane", CATEGORY, new AspectList(), -9, -8, 0,
-                new ItemStack(ModItems.wandCore, 1, ModItems.CORE_PROFANE))
-                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.ROD_PROFANE.1"))
-                .setRound()
-                .setHidden()
-                .setParents("NETHERSHARDS")
-                .setStub()
-                .registerResearchItem();
-
         new ResearchItem("ROD_infernal", CATEGORY,
                 new AspectList().add(DarkAspects.NETHER, 4).add(Aspect.FIRE, 3).add(Aspect.TOOL, 1),
                 -11, -4, 3, new ItemStack(ModItems.wandCore, 1, ModItems.CORE_INFERNAL))
@@ -99,6 +90,17 @@ public final class ModResearch {
 
         // Collar of Pain (original SUBCOLLAR, lust gated).
         if (Config.lustAspect) {
+            new ResearchItem("ROD_profane", CATEGORY,
+                    new AspectList().add(DarkAspects.LUST, 4).add(DarkAspects.NETHER, 4).add(Aspect.MAGIC, 3),
+                    -9, -8, 2, new ItemStack(ModItems.wandCore, 1, ModItems.CORE_PROFANE))
+                    .setPages(new ResearchPage("forbiddenmagicreborn.research_page.ROD_PROFANE.1"),
+                            new ResearchPage((InfusionRecipe) recipe("WandRodProfane")))
+                    .setParents("NETHERSHARDS", "INFUSION")
+                    .setAspectTriggers(DarkAspects.LUST)
+                    .setHidden()
+                    .setRound()
+                    .registerResearchItem();
+
             new ResearchItem("SUBCOLLAR", CATEGORY,
                     new AspectList().add(Aspect.AURA, 3).add(DarkAspects.LUST, 8).add(Aspect.MAGIC, 3)
                             .add(Aspect.TRAP, 6).add(Aspect.FLESH, 4),
@@ -170,13 +172,16 @@ public final class ModResearch {
                 .setConcealed()
                 .registerResearchItem();
 
+        java.util.List<ResearchPage> forkPages = new java.util.ArrayList<>();
+        forkPages.add(new ResearchPage("forbiddenmagicreborn.research_page.FORK.1"));
+        forkPages.add(new ResearchPage((InfusionRecipe) recipe("Fork")));
+        if (Config.wrathCage) {
+            forkPages.add(new ResearchPage("WRATHCAGE", "forbiddenmagicreborn.research_page.FORK.wc"));
+        }
         new ResearchItem("FORK", CATEGORY,
                 new AspectList().add(DarkAspects.NETHER, 3).add(Aspect.MECHANISM, 1).add(Aspect.TOOL, 1),
                 -6, -7, 0, new ItemStack(ModItems.diabolistFork))
-                .setPages(
-                        new ResearchPage("forbiddenmagicreborn.research_page.FORK.1"),
-                        new ResearchPage((InfusionRecipe) recipe("Fork")),
-                        new ResearchPage("WRATHCAGE", "forbiddenmagicreborn.research_page.FORK.wc"))
+                .setPages(forkPages.toArray(new ResearchPage[0]))
                 .setParents("INFUSION", "NETHERSHARDS", "THAUMIUM")
                 .setSecondary()
                 .setConcealed()
@@ -401,7 +406,7 @@ public final class ModResearch {
 
         new ResearchItem("TAINTSTONE", CATEGORY,
                 new AspectList().add(Aspect.EARTH, 4).add(Aspect.TAINT, 6).add(Aspect.ORDER, 2),
-                -10, 3, 2, new ItemStack(ModBlocks.taintStone, 1, 1))
+                -10, 3, 2, new ItemStack(ModBlocks.taintBrick))
                 .setPages(
                         new ResearchPage("forbiddenmagicreborn.research_page.TAINTSTONE.1"),
                         new ResearchPage((thaumcraft.api.crafting.IArcaneRecipe) recipe("TaintStone")),

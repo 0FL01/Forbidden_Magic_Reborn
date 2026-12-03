@@ -1,6 +1,7 @@
 package com.reborn.forbidden.recipes;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import com.reborn.forbidden.ForbiddenReborn;
 import com.reborn.forbidden.registry.ModItems;
@@ -97,16 +98,19 @@ public final class ModBotanyWands {
         registerBotaniaNuggetOre("nuggetTerrasteel", "terrasteelNugget");
         registerBotaniaNuggetOre("nuggetElvenElementium", "elementiumNugget");
 
-        registerResearch();
-
-        registerRecipes();
+        List<ResearchPage> dreamwood = new ArrayList<>();
+        dreamwood.add(new ResearchPage("forbiddenmagicreborn.research_page.ROD_DREAMWOOD_STAFF.1"));
+        List<ResearchPage> elementium = new ArrayList<>();
+        elementium.add(new ResearchPage("forbiddenmagicreborn.research_page.CAP_ELEMENTIUM.1"));
+        registerRecipes(dreamwood, elementium);
+        registerResearch(dreamwood, elementium);
 
         ForbiddenReborn.LOG.info("[FMR] Botania wand compat done");
     }
 
     // ---- research: registered unconditionally -------------------------------
 
-    private static void registerResearch() {
+    private static void registerResearch(List<ResearchPage> dreamwood, List<ResearchPage> elementium) {
         new ResearchItem("BOTANY", ModResearch.CATEGORY, new AspectList(), -3, 3, 0,
                 fallbackIcon(botaniaItem("lexicon")))
                 .setPages(new ResearchPage("forbiddenmagicreborn.research_page.BOTANY.1"))
@@ -136,7 +140,7 @@ public final class ModBotanyWands {
         new ResearchItem("ROD_dreamwood_staff", ModResearch.CATEGORY,
                 new AspectList().add(Aspect.TREE, 16).add(Aspect.MAGIC, 8).add(Aspect.ELDRITCH, 6),
                 1, 3, 2, new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD_STAFF))
-                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.ROD_DREAMWOOD_STAFF.1"))
+                .setPages(dreamwood.toArray(new ResearchPage[0]))
                 .setParents("ROD_livingwood", "ROD_silverwood_staff")
                 .setSiblings("ROD_dreamwood")
                 .setConcealed()
@@ -148,7 +152,7 @@ public final class ModBotanyWands {
                 new AspectList().add(Aspect.FIRE, 8).add(Aspect.MAGIC, 12)
                         .add(Aspect.WATER, 8).add(Aspect.AIR, 8).add(Aspect.EARTH, 8),
                 3, 3, 4, new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_ELEMENTIUM_INERT))
-                .setPages(new ResearchPage("forbiddenmagicreborn.research_page.CAP_ELEMENTIUM.1"))
+                .setPages(elementium.toArray(new ResearchPage[0]))
                 .setParents("ROD_dreamwood_staff")
                 .setConcealed()
                 .registerResearchItem();
@@ -178,7 +182,7 @@ public final class ModBotanyWands {
 
     // ---- recipes: registered when every component resolves ------------------
 
-    private static void registerRecipes() {
+    private static void registerRecipes(List<ResearchPage> dreamwood, List<ResearchPage> elementium) {
         ItemStack manaNugget = firstOre("nuggetManasteel");
         ItemStack elementiumNugget = firstOre("nuggetElvenElementium");
         ItemStack livingLog = blockStack("botania", "livingwood");
@@ -225,32 +229,32 @@ public final class ModBotanyWands {
                 new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_MANASTEEL),
                 new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_MANASTEEL_INERT), 1000);
 
-        ThaumcraftApi.addInfusionCraftingRecipe("ROD_dreamwood",
+        dreamwood.add(new ResearchPage(ThaumcraftApi.addInfusionCraftingRecipe("ROD_dreamwood_staff",
                 new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD_INERT), 3,
-                rodAspects.copy(), dreamLog, rodComponents);
+                rodAspects.copy(), dreamLog, rodComponents)));
 
-        ThaumcraftApi.addArcaneCraftingRecipe("ROD_dreamwood_staff",
+        dreamwood.add(new ResearchPage(ThaumcraftApi.addArcaneCraftingRecipe("ROD_dreamwood_staff",
                 new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD_STAFF),
                 sixPrimals(26),
-                "__D", "_B_", "B__",
+                "  D", " B ", "B  ",
                 'B', new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD),
-                'D', elementiumIngot);
+                'D', elementiumIngot)));
 
         // Dreamwood awakening: 10000 mana.
         BotaniaAPI.registerManaInfusionRecipe(
                 new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD),
                 new ItemStack(ModItems.wandCore, 1, ModItems.CORE_DREAMWOOD_INERT), 10000);
 
-        ThaumcraftApi.addArcaneCraftingRecipe("CAP_elementium_inert",
+        elementium.add(new ResearchPage(ThaumcraftApi.addArcaneCraftingRecipe("CAP_elementium",
                 new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_ELEMENTIUM_INERT),
                 sixPrimals(27),
-                "NNN", "N N", 'N', "nuggetElvenElementium");
-        ThaumcraftApi.addInfusionCraftingRecipe("CAP_elementium",
+                "NNN", "N N", 'N', "nuggetElvenElementium")));
+        elementium.add(new ResearchPage(ThaumcraftApi.addInfusionCraftingRecipe("CAP_elementium",
                 new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_ELEMENTIUM), 1,
                 new AspectList().add(Aspect.EARTH, 18).add(Aspect.FIRE, 18)
                         .add(Aspect.WATER, 18).add(Aspect.AIR, 18),
                 new ItemStack(ModItems.wandCap, 1, ModItems.CAP_META_ELEMENTIUM_INERT),
-                new ItemStack[] { pixieDust.copy(), rune(0), rune(1), rune(2), rune(3) });
+                new ItemStack[] { pixieDust.copy(), rune(0), rune(1), rune(2), rune(3) })));
 
         ForbiddenReborn.LOG.info("[FMR] Botania wand recipes registered");
     }

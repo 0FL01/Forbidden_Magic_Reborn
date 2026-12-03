@@ -58,8 +58,11 @@ public class ItemRidingCrop extends ItemSword {
         ItemStack stack = player.getHeldItem(hand);
         if (player.getRidingEntity() instanceof EntityLivingBase) {
             EntityLivingBase mount = (EntityLivingBase) player.getRidingEntity();
-            stack.damageItem(1, player);
             player.swingArm(hand);
+            if (world.isRemote) {
+                return new ActionResult<>(EnumActionResult.SUCCESS, stack);
+            }
+            stack.damageItem(1, player);
             mount.attackEntityFrom(DamageSource.GENERIC, 1.0F);
             mount.addPotionEffect(new PotionEffect(MobEffects.SPEED, MOUNT_TICKS, 1));
         }

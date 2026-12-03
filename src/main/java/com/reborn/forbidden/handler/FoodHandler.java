@@ -22,10 +22,8 @@ import java.util.Random;
 @Mod.EventBusSubscriber(modid = ForbiddenReborn.MODID)
 public final class FoodHandler {
 
-    private static final Random RAND = new Random();
-
-    /** Ring: flat +1 hunger, independent of what was eaten. */
-    private static final int RING_HUNGER = 1;
+    /** Ring: flat +2 hunger and +2 saturation, independent of what was eaten. */
+    private static final int RING_HUNGER = 2;
 
     /** Small chance of a short nausea debuff after every meal. */
     private static final int NAUSEA_CHANCE = 3;
@@ -48,6 +46,7 @@ public final class FoodHandler {
             return;
         }
 
+        Random random = player.world.rand;
         boolean hasRing = ModItems.ringNutrition != null
                 && BaublesApi.isBaubleEquipped(player, ModItems.ringNutrition) >= 0;
 
@@ -57,19 +56,19 @@ public final class FoodHandler {
         if (player.getEntityWorld().provider.getDimension() == -1
                 && eaten.getItem() != ModItems.gluttonyShard
                 && player.getFoodStats().getFoodLevel() >= 20
-                && RAND.nextInt(10) < chanceOutOfTen) {
+                && random.nextInt(10) < chanceOutOfTen) {
             EntityItem drop = player.entityDropItem(
                     new ItemStack(ModItems.gluttonyShard, 1), 1.0F);
             if (drop != null) {
-                drop.motionY += RAND.nextFloat() * 0.05F;
-                drop.motionX += (RAND.nextFloat() - RAND.nextFloat()) * 0.1F;
-                drop.motionZ += (RAND.nextFloat() - RAND.nextFloat()) * 0.1F;
+                drop.motionY += random.nextFloat() * 0.05F;
+                drop.motionX += (random.nextFloat() - random.nextFloat()) * 0.1F;
+                drop.motionZ += (random.nextFloat() - random.nextFloat()) * 0.1F;
             }
         }
 
         if (hasRing) {
-            player.getFoodStats().addStats(RING_HUNGER, 0.0F);
-            if (RAND.nextInt(100) < NAUSEA_CHANCE) {
+            player.getFoodStats().addStats(RING_HUNGER, 0.5F);
+            if (random.nextInt(100) < NAUSEA_CHANCE) {
                 player.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, NAUSEA_TICKS, 0));
             }
         }

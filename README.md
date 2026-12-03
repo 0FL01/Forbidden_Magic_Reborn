@@ -86,7 +86,7 @@ Forbidden Magic Reborn is a revival port of SpitefulFox's classic mod **Forbidde
 | 水晶笔与墨 Crystal Scribing Tools | 水晶书写工具（研究用） Crystal scribing tools (for research) | 奥术工作台合成 Arcane crafting |
 | 元始笔与墨 Primal Scribing Tools | 元始书写工具（研究用） Primal scribing tools (for research) | 奥术工作台合成（元始珍珠） Arcane crafting (primal pearl) |
 | 法杖核心：闪烁 Wand Focus: Blink | 瞬移 128 格，支持地狱火 / 潘多魔尼姆升级 Teleport up to 128 blocks; hellfire / pandemonium upgrades | 注魔台合成 Infusion crafting |
-| 滋养指环 Ring of Nutrition | 佩戴时进食额外回复饥饿（免疫饥饿） Flat hunger bonus while worn (no starvation) | 奥术工作台合成 Arcane crafting |
+| 滋养指环 Ring of Nutrition | 佩戴时每餐额外回复 2 点饥饿值与 2 点饱和度 Each meal grants 2 extra hunger and 2 saturation | 奥术工作台合成 Arcane crafting |
 | 苦痛项圈 Collar of Pain | 项链栏：受伤害充能六要素（每点伤害 3 次随机 +1 vis），自动喂养法杖 Amulet slot: damage charges random aspects (3 rolls per point), feeds carried wands | 注魔台合成 Infusion crafting |
 
 ### 方块 / Blocks
@@ -127,7 +127,7 @@ The eight dark enchantments are applied **only via the Infusion Altar** (as the 
 | Minecraft | 1.12.2 |
 | Forge | 14.23.5.2860 |
 | 主模组 / Host mod | FOREVA（Thaumcraft-1.0.0-universal.jar） |
-| 前置 / Dependency | Baubles（实测 / tested: BaublesEX-1.12.2-2.3.7） |
+| 前置 / Dependency | Baubles（实测 / tested: BaublesEX-1.12.2-2.3.7）、MixinBooter 12.5 |
 | 可选联动 / Optional | Botania r1.10-364.4 |
 | Java | **8**（必须 / required） |
 
@@ -136,8 +136,8 @@ The eight dark enchantments are applied **only via the Infusion Altar** (as the 
 ## 安装方法 / Installation
 
 1. 安装 Minecraft 1.12.2 与对应版本的 Forge（Install Minecraft 1.12.2 and matching Forge）
-2. 将 FOREVA（Thaumcraft）与 Baubles 的 jar 放入 `mods` 文件夹（Put the FOREVA and Baubles jars into your `mods` folder）
-3. 将本模组的 `ForbiddenMagicReborn-1.0.0.jar` 放入同一 `mods` 文件夹（Drop `ForbiddenMagicReborn-1.0.0.jar` into the same `mods` folder）
+2. 将 FOREVA（Thaumcraft）、Baubles 和 MixinBooter 的 jar 放入 `mods` 文件夹（Put the FOREVA, Baubles and MixinBooter jars into your `mods` folder）
+3. 将本模组的 `ForbiddenMagicReborn-1.1.0.jar` 放入同一 `mods` 文件夹（Drop `ForbiddenMagicReborn-1.1.0.jar` into the same `mods` folder）
 4. （可选）安装 Botania 以启用植物魔法联动（Optionally add Botania for the crossover content）
 5. 启动游戏，在魔导手册中解锁「禁忌魔法」研究分页（Launch the game and unlock the FORBIDDEN research tab in your thaumonomicon）
 
@@ -145,20 +145,24 @@ The eight dark enchantments are applied **only via the Infusion Altar** (as the 
 
 ## 自行构建 / Building from Source
 
-```bash
-# 1. 准备依赖（放入 libs/）Place dependencies into libs/:
-#    - Thaumcraft-1.0.0-universal.jar   (FOREVA)
-#    - Botania-1.12.2-r1.10-364.4.jar   (可选 / optional)
-#    baubles-stub.jar 已随仓库附带（编译期占位，运行时使用真实 Baubles）
-#    baubles-stub.jar ships with the repo (compile-time stub; use real Baubles at runtime)
+设置 `JAVA_HOME` 指向 JDK 8。首次构建需要网络，Gradle Wrapper 会下载 Gradle 5.6.4、Forge 和编译依赖。
 
-# 2. 构建 Build（JDK 8）:
-bash build.sh
-# 产物 / Output: build/libs/ForbiddenMagicReborn-1.0.0.jar
+Set `JAVA_HOME` to a JDK 8 installation. The first build downloads Gradle 5.6.4, Forge and the mod dependencies.
+
+```powershell
+.\gradlew.bat build
 ```
 
-- 需要 JDK 8；构建脚本自动定位本机 JDK 与 Gradle 4.10.3（The build script locates the local JDK and Gradle 4.10.3 automatically）
-- 本项目因 ForgeGradle 3 离线环境限制，使用 `--offline` 与本地 Gradle 缓存构建（Builds run `--offline` against a local Gradle cache）
+```bash
+bash build.sh
+```
+
+产物 / Output: `build/libs/ForbiddenMagicReborn-1.1.0.jar`。依赖已缓存时可添加 `--offline`。
+
+Use `--offline` for subsequent builds with cached dependencies.
+
+若 JDK 8 访问 GitHub 时出现 TLS 错误，可将 [FOREVA release-20261129-c91e683](https://github.com/0FL01/Thaumcraft-4.2-FOREVA/releases/tag/release-20261129-c91e683) 的 `Thaumcraft-1.0.0-universal.jar` 放入 `libs/` 后重试。
+If JDK 8 cannot download the GitHub release, place that jar in `libs/` and rerun the wrapper. SHA-256: `2a59aabbbc75eeac2a8f66aed01283bf0924a00b2637e22600e2f4d30777cd0f`.
 
 ---
 
