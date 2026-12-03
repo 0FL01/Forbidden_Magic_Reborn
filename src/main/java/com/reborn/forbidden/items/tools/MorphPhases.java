@@ -60,6 +60,9 @@ public final class MorphPhases {
         int side = stack.getOrCreateSubCompound("ImpactSide").getByte("side");
         for (int aa = -1; aa <= 1; ++aa) {
             for (int bb = -1; bb <= 1; ++bb) {
+                if (aa == 0 && bb == 0) {
+                    continue;
+                }
                 int dx = 0;
                 int dy = 0;
                 int dz = 0;
@@ -79,9 +82,12 @@ public final class MorphPhases {
                 }
                 net.minecraft.block.state.IBlockState neighbour = world.getBlockState(target);
                 if (neighbour.getBlockHardness(world, target) >= 0.0F
-                        && net.minecraftforge.common.ForgeHooks.isToolEffective(world, target, stack)) {
+                        && net.minecraftforge.common.ForgeHooks.isToolEffective(world, target, stack)
+                        && thaumcraft.common.lib.utils.BlockUtils.harvestBlock(world, target, player, true, 2)) {
                     stack.damageItem(1, player);
-                    thaumcraft.common.lib.utils.BlockUtils.harvestBlock(world, target, player, true, 2);
+                    if (stack.isEmpty()) {
+                        return;
+                    }
                 }
             }
         }

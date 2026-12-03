@@ -1,6 +1,7 @@
 package com.reborn.forbidden.items.scribes;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
@@ -15,6 +16,8 @@ import thaumcraft.api.IScribeTools;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.lib.capabilities.IPlayerKnowledge;
+import thaumcraft.common.lib.network.PacketHandler;
+import thaumcraft.common.lib.network.playerdata.PacketAspectPool;
 import thaumcraft.common.lib.research.ResearchManager;
 
 /**
@@ -61,10 +64,15 @@ public class ItemCrystalwell extends Item implements IScribeTools {
             if (knowledge != null) {
                 // "usually one to four points of each aspect"
                 for (Aspect aspect : Aspect.getPrimalAspects()) {
-                    knowledge.addAspectPool(aspect, 1 + world.rand.nextInt(4));
+                    int amount = Math.min(1 + world.rand.nextInt(4), Short.MAX_VALUE - knowledge.getAspectPoolFor(aspect));
+                    if (amount > 0 && knowledge.addAspectPool(aspect, amount) && player instanceof EntityPlayerMP) {
+                        PacketHandler.INSTANCE.sendTo(new PacketAspectPool(aspect.getTag(), (short) amount,
+                                knowledge.getAspectPoolFor(aspect)), (EntityPlayerMP) player);
+                    }
                 }
+                ResearchManager.updateCache(player);
             }
-            player.setHeldItem(hand, new ItemStack(ConfigItems.itemInkwell));
+            stack = new ItemStack(ConfigItems.itemInkwell);
             world.playSound(null, player.posX, player.posY, player.posZ,
                     net.minecraft.init.SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.PLAYERS, 0.7F, 1.1F);
             player.sendStatusMessage(

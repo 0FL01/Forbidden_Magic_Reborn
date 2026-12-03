@@ -2,7 +2,6 @@ package com.reborn.forbidden;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
@@ -42,23 +41,22 @@ public class WandOverlord implements IWandTriggerManager {
 
     public boolean hellfire(World world, ItemStack wand, EntityPlayer player,
             int x, int y, int z, int side) {
+        BlockPos above = new BlockPos(x, y + 1, z);
         if (world.isRemote || wand == null || wand.isEmpty()
                 || !(wand.getItem() instanceof ItemWandCasting)
                 || !((ItemWandCasting) wand.getItem()).getFocusItem(wand).isEmpty()
                 || !ResearchManager.isResearchComplete(player, "HELLFIRE")
-                || !player.canPlayerEdit(new BlockPos(x, y, z),
-                        net.minecraft.util.EnumFacing.UP,
-                        new ItemStack(Items.FIRE_CHARGE))) {
+                || !world.isBlockModifiable(player, above)
+                || !player.canPlayerEdit(above, net.minecraft.util.EnumFacing.UP, wand)) {
             return false;
         }
-        BlockPos above = new BlockPos(x, y + 1, z);
         if (world.isAirBlock(above)
                 && ((ItemWandCasting) wand.getItem()).consumeVis(wand, player, Aspect.FIRE, 2, false)) {
             world.playSound(null, x + 0.5D, y + 1.5D, z + 0.5D,
                     SoundEvents.ITEM_FLINTANDSTEEL_USE, SoundCategory.PLAYERS,
                     1.0F, world.rand.nextFloat() * 0.4F + 0.8F);
             world.setBlockState(above, Blocks.FIRE.getDefaultState());
-            player.swingArm(EnumHand.MAIN_HAND);
+            player.swingArm(player.getHeldItemOffhand() == wand ? EnumHand.OFF_HAND : EnumHand.MAIN_HAND);
             return true;
         }
         return false;

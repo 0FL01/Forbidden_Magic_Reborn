@@ -1,5 +1,9 @@
 package com.reborn.forbidden.client.search;
 
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -20,7 +24,9 @@ import java.util.zip.GZIPInputStream;
  */
 public final class PinyinSearch {
 
-    private static volatile Map<Integer, String[]> dict;
+    private static final LoadingCache<String, String[]> READINGS = CacheBuilder.newBuilder()
+            .maximumSize(16384)
+            .build(CacheLoader.from(PinyinSearch::transliterate));
 
     private PinyinSearch() {
     }
@@ -47,47 +53,35 @@ public final class PinyinSearch {
             // Chinese query: the vanilla literal check already covers it.
             return false;
         }
-        Map<Integer, String[]> table = dict();
-        if (table.isEmpty()) {
-            return false;
-        }
+        String compact = q.replace(" ", "");
+        String[] readings = READINGS.getUnchecked(haystack);
+        return readings[0].contains(compact) || readings[1].contains(compact);
+    }
+
+    private static class Dictionary {
+        static final Map<Integer, String> FIRST_READING = load();
+    }
+
+    private static String[] transliterate(String haystack) {
         StringBuilder full = new StringBuilder(haystack.length());
         StringBuilder initials = new StringBuilder(haystack.length());
         for (int i = 0; i < haystack.length(); ) {
             int cp = haystack.codePointAt(i);
             i += Character.charCount(cp);
-            String[] readings = table.get(cp);
-            if (readings == null) {
+            String reading = Dictionary.FIRST_READING.get(cp);
+            if (reading == null) {
                 full.appendCodePoint(cp);
                 initials.appendCodePoint(cp);
             } else {
-                full.append(readings[0]);
-                initials.append(readings[0].charAt(0));
+                full.append(reading);
+                initials.append(reading.charAt(0));
             }
         }
-        // Queries like "xi cao" are compared without the space as well, so
-        // multi-word pinyin finds multi-char names.
-        String qSpaced = q.replace(" ", "");
-        return full.toString().contains(qSpaced)
-                || initials.toString().contains(qSpaced);
+        return new String[]{full.toString(), initials.toString()};
     }
 
-    private static Map<Integer, String[]> dict() {
-        Map<Integer, String[]> local = dict;
-        if (local == null) {
-            synchronized (PinyinSearch.class) {
-                local = dict;
-                if (local == null) {
-                    local = load();
-                    dict = local;
-                }
-            }
-        }
-        return local;
-    }
-
-    private static Map<Integer, String[]> load() {
-        Map<Integer, String[]> table = new HashMap<>();
+    private static Map<Integer, String> load() {
+        Map<Integer, String> table = new HashMap<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(
                 new GZIPInputStream(
                         PinyinSearch.class.getResourceAsStream(
@@ -105,7 +99,11 @@ public final class PinyinSearch {
                 } catch (NumberFormatException e) {
                     continue;
                 }
-                table.put(cp, line.substring(space + 1).split(" "));
+                String readings = line.substring(space + 1).trim();
+                if (!readings.isEmpty()) {
+                    int next = readings.indexOf(' ');
+                    table.put(cp, next < 0 ? readings : readings.substring(0, next));
+                }
             }
         } catch (Exception e) {
             // Missing/corrupt table: pinyin search silently degrades to off.

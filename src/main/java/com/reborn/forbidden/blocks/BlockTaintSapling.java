@@ -29,7 +29,11 @@ public class BlockTaintSapling extends BlockBush implements IGrowable {
 
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
-        if (world.isRemote || world.getLightFromNeighbors(pos.up()) < 9 || rand.nextInt(7) != 0) {
+        if (world.isRemote) {
+            return;
+        }
+        super.updateTick(world, pos, state, rand);
+        if (world.getBlockState(pos).getBlock() != this || world.getLightFromNeighbors(pos) < 9 || rand.nextInt(7) != 0) {
             return;
         }
         if (TaintedTree.generate(world, pos, rand)) {

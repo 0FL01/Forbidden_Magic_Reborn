@@ -21,6 +21,8 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.fml.common.registry.EntityEntry;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.IAspectContainer;
 import thaumcraft.api.aspects.IEssentiaTransport;
@@ -90,7 +92,10 @@ public class TileWrathCage extends TileEntity implements ITickable {
     }
 
     public void setCrystal(ItemStack stack) {
-        this.crystal = stack == null ? ItemStack.EMPTY : stack;
+        this.crystal = stack == null || stack.isEmpty() ? ItemStack.EMPTY : stack.copy();
+        if (!this.crystal.isEmpty()) {
+            this.crystal.setCount(1);
+        }
         this.aspectIndex = 0;
         if (cooldown <= 0) {
             cooldown = MIN_CYCLE;
@@ -124,8 +129,8 @@ public class TileWrathCage extends TileEntity implements ITickable {
         if (crystal.isEmpty()) {
             return;
         }
-        Class<? extends EntityLiving> species = ItemMobCrystal.speciesOf(crystal);
-        if (species == null) {
+        EntityEntry entry = ItemMobCrystal.speciesEntry(crystal);
+        if (entry == null) {
             // Crystal without usable NBT (e.g. one taken before the NBT rework).
             warn("chat.forbiddenmagicreborn.wrathcage.unsupported", null);
             return;
@@ -148,7 +153,9 @@ public class TileWrathCage extends TileEntity implements ITickable {
 
         int wanted = MIN_SPAWN + world.rand.nextInt(MAX_SPAWN - MIN_SPAWN + 1);
         AxisAlignedBB box = new AxisAlignedBB(pos).grow(SPAWN_RANGE + 2);
+        Class<? extends EntityLiving> species = entry.getEntityClass().asSubclass(EntityLiving.class);
         int nearby = world.getEntitiesWithinAABB(species, box).size();
+        boolean extendedSpecies = !MobSpecies.isDefaultSpecies(entry);
 
         for (int i = 0; i < wanted && nearby < MAX_NEARBY; i++) {
             BlockPos target = findSpawnSpot();
@@ -156,14 +163,25 @@ public class TileWrathCage extends TileEntity implements ITickable {
                 warn("chat.forbiddenmagicreborn.wrathcage.no_space", null);
                 break;
             }
-            if (!drainEssentia()) {
-                break;
-            }
             EntityLiving mob = instantiate(species, world);
             if (mob == null) {
                 break;
             }
             mob.setPosition(target.getX() + 0.5D, target.getY(), target.getZ() + 0.5D);
+            float x = (float) mob.posX;
+            float y = (float) mob.posY;
+            float z = (float) mob.posZ;
+            // The original roster uses the cage's clear-space rule. Extra mobs
+            // can impose their own spawning conditions and initialize equipment or variants.
+            if (extendedSpecies && !ForgeEventFactory.canEntitySpawnSpawner(mob, world, x, y, z, null)) {
+                continue;
+            }
+            if (!drainEssentia()) {
+                break;
+            }
+            if (extendedSpecies && !ForgeEventFactory.doSpecialSpawn(mob, world, x, y, z, null)) {
+                mob.onInitialSpawn(world.getDifficultyForLocation(target), null);
+            }
             if (world.spawnEntity(mob)) {
                 nearby++;
             }

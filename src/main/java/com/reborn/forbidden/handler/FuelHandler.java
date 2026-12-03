@@ -7,7 +7,7 @@ import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Sixfold Coal: the original rolls {@code 1 + rand(2400)} ticks on every burn.
@@ -17,8 +17,6 @@ import java.util.Random;
 @Mod.EventBusSubscriber(modid = ForbiddenReborn.MODID)
 public final class FuelHandler {
 
-    private static final Random RAND = new Random();
-
     private FuelHandler() {
     }
 
@@ -26,7 +24,7 @@ public final class FuelHandler {
     public static void onFuelValue(FurnaceFuelBurnTimeEvent event) {
         ItemStack fuel = event.getItemStack();
         if (!fuel.isEmpty() && fuel.getItem() == ModItems.taintCoal) {
-            event.setBurnTime(1 + RAND.nextInt(2400));
+            event.setBurnTime(1 + ThreadLocalRandom.current().nextInt(2400));
         }
     }
 }

@@ -21,11 +21,11 @@ public class CreativeWandUpdate implements IWandRodOnUpdate {
 
     @Override
     public void onUpdate(ItemStack itemstack, EntityPlayer player) {
+        int max = ItemWandCasting.getMaxVis(itemstack);
         for (Aspect primal : primals) {
             int current = ItemWandCasting.getVis(itemstack, primal);
-            int max = ItemWandCasting.getMaxVis(itemstack);
             if (current < max) {
-                ItemWandCasting.addVis(itemstack, primal, max - current, true);
+                ItemWandCasting.setVis(itemstack, primal, max);
             }
         }
     }

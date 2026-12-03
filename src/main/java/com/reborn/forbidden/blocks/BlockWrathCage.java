@@ -114,10 +114,8 @@ public class BlockWrathCage extends Block {
                         "chat.forbiddenmagicreborn.wrathcage.unsupported"), true);
                 return true;
             }
-            ItemStack one = held.copy();
-            one.setCount(1);
+            cage.setCrystal(held);
             held.shrink(1);
-            cage.setCrystal(one);
             return true;
         }
 

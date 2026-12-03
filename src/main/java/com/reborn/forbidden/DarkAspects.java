@@ -35,8 +35,6 @@ public final class DarkAspects {
         if (aspectsReady) {
             return;
         }
-        aspectsReady = true;
-
         NETHER   = make("infernus", 0xFF0000, new Aspect[]{Aspect.FIRE, Aspect.MAGIC}, 771);
         PRIDE    = make("superbia", 0x9639FF, new Aspect[]{Aspect.FLIGHT, Aspect.VOID}, 1);
         GLUTTONY = make("gula",     0xD59C46, new Aspect[]{Aspect.HUNGER, Aspect.VOID}, 1);
@@ -47,6 +45,7 @@ public final class DarkAspects {
         if (Config.lustAspect) {
             LUST = make("luxuria", 0xFFC1CE, new Aspect[]{Aspect.FLESH, Aspect.HUNGER}, 1);
         }
+        aspectsReady = true;
     }
 
     private static Aspect make(String tag, int color, Aspect[] components, int blend) {

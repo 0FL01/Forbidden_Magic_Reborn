@@ -1,6 +1,7 @@
 package com.reborn.forbidden.handler;
 
 import baubles.api.BaublesApi;
+import baubles.api.cap.IBaublesItemHandler;
 import com.reborn.forbidden.Config;
 import com.reborn.forbidden.ForbiddenReborn;
 import com.reborn.forbidden.items.tools.ItemRidingCrop;
@@ -16,8 +17,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.items.baubles.ItemAmuletVis;
 
-import java.util.Random;
-
 /**
  * Collar of Pain charging, a 1:1 port of the original FMEventHandler#onFeelPain:
  * every point of damage taken yields 3 charges, each randomly topping one
@@ -27,8 +26,6 @@ import java.util.Random;
  */
 @Mod.EventBusSubscriber(modid = ForbiddenReborn.MODID)
 public final class CollarHandler {
-
-    private static final Random RAND = new Random();
 
     private CollarHandler() {
     }
@@ -54,7 +51,8 @@ public final class CollarHandler {
         if (slot < 0) {
             return;
         }
-        ItemStack collar = BaublesApi.getBaubles(player).getStackInSlot(slot);
+        IBaublesItemHandler baubles = BaublesApi.getBaublesHandler(player);
+        ItemStack collar = baubles.getStackInSlot(slot);
         if (collar.isEmpty()) {
             return;
         }
@@ -72,7 +70,7 @@ public final class CollarHandler {
                 doses += 3;
                 chance += 3;
             }
-            if (player.dimension == -1 && RAND.nextInt(30) < chance) {
+            if (player.dimension == -1 && player.world.rand.nextInt(30) < chance) {
                 EntityItem ent = player.entityDropItem(
                         new ItemStack(ModItems.shard, 1, ModItems.SHARD_LUST), 1.0F);
                 ent.motionY += player.getEntityWorld().rand.nextFloat() * 0.05F;
@@ -87,33 +85,9 @@ public final class CollarHandler {
                 .toArray(new Aspect[0]);
         ItemAmuletVis item = (ItemAmuletVis) collar.getItem();
         for (int x = 0; x < doses; x++) {
-            item.addRealVis(collar, primals[RAND.nextInt(primals.length)], 100, true);
+            item.addRealVis(collar, primals[player.world.rand.nextInt(primals.length)], 100, true);
         }
 
-        // Push the updated NBT to the client right away: BaublesEX only syncs
-        // on GUI open, so mark the slot changed for its per-tick sync and,
-        // failing that, poke the container packet pipeline reflectively.
-        markSlotChanged(player, slot);
-    }
-
-    /**
-     * BaublesEX's IBaublesItemHandler#setChanged(int, boolean) is the supported
-     * way to force a slot resync; the compile-time stub does not carry the
-     * interface, so this resolves it reflectively and degrades silently on
-     * baubles implementations that lack it.
-     */
-    private static void markSlotChanged(EntityPlayer player, int slot) {
-        try {
-            Object handler = BaublesApi.class
-                    .getMethod("getBaublesHandler", net.minecraft.entity.EntityLivingBase.class)
-                    .invoke(null, player);
-            if (handler != null) {
-                handler.getClass()
-                        .getMethod("setChanged", int.class, boolean.class)
-                        .invoke(handler, slot, true);
-            }
-        } catch (Throwable ignored) {
-            // Older baubles builds resync on their own schedule.
-        }
+        baubles.setChanged(slot, true);
     }
 }

@@ -1,8 +1,5 @@
 # build outputs
-build/*
-!build/libs/
-build/libs/*
-!build/libs/ForbiddenMagicReborn-1.0.0.jar
+build/
 .gradle/
 out/
 run/
@@ -12,7 +9,6 @@ run/
 
 # third-party jars (compile-only; see README)
 libs/*
-!libs/baubles-stub.jar
 
 # IDE files
 .idea/
@@ -21,3 +17,5 @@ libs/*
 .classpath
 .project
 .settings/
+/tools/
+/META-INF/

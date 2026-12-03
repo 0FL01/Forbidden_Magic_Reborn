@@ -94,6 +94,9 @@ public class ItemTaintShovel extends ItemSpade implements IRepairable {
     @Override
     public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand,
                                       EnumFacing facing, float hitX, float hitY, float hitZ) {
+        if (world.isRemote) {
+            return super.onItemUse(player, world, pos, hand, facing, hitX, hitY, hitZ);
+        }
         ItemStack stack = player.getHeldItem(hand);
         int purified = 0;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -102,9 +105,10 @@ public class ItemTaintShovel extends ItemSpade implements IRepairable {
                 for (int dz = -RADIUS; dz <= RADIUS; dz++) {
                     cursor.setPos(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
                     Block target = world.getBlockState(cursor).getBlock();
-                    if (target == ConfigBlocks.blockFluxGoo || target == ConfigBlocks.blockFluxGas) {
+                    if ((target == ConfigBlocks.blockFluxGoo || target == ConfigBlocks.blockFluxGas)
+                            && world.isBlockModifiable(player, cursor) && player.canPlayerEdit(cursor, facing, stack)
+                            && world.setBlockToAir(cursor)) {
                         purified++;
-                        world.setBlockToAir(cursor);
                     }
                 }
             }

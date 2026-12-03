@@ -25,8 +25,7 @@ import org.apache.logging.log4j.Logger;
 @Mod(
         modid = ForbiddenReborn.MODID,
         name = ForbiddenReborn.NAME,
-        version = ForbiddenReborn.VERSION,
-        dependencies = "required-after:thaumcraft",
+        dependencies = "required-after:thaumcraft;required-after:baubles;required-after:mixinbooter",
         acceptedMinecraftVersions = "[1.12.2]"
 )
 public class ForbiddenReborn implements
@@ -34,7 +33,6 @@ public class ForbiddenReborn implements
 
     public static final String MODID = "forbiddenmagicreborn";
     public static final String NAME = "Forbidden Magic: Reborn";
-    public static final String VERSION = "1.0.0";
 
     public static final Logger LOG = LogManager.getLogger(NAME);
 

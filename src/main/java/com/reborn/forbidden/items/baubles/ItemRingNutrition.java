@@ -26,6 +26,19 @@ public class ItemRingNutrition extends Item implements IBauble {
     }
 
     @Override
+    public void onEquipped(ItemStack stack, EntityLivingBase entity) {
+    }
+
+    @Override
+    public void onUnequipped(ItemStack stack, EntityLivingBase entity) {
+    }
+
+    @Override
+    public boolean willAutoSync(ItemStack stack, EntityLivingBase entity) {
+        return false;
+    }
+
+    @Override
     public boolean canEquip(ItemStack stack, EntityLivingBase entity) {
         return true;
     }

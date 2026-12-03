@@ -107,7 +107,7 @@ public class BlockArcaneCake extends Block {
     }
 
     private void eatSlice(World world, BlockPos pos, IBlockState state, EntityPlayer player) {
-        if (world.isRemote) {
+        if (world.isRemote || state.getBlock() != this) {
             return;
         }
         int bites = state.getValue(BITES);
