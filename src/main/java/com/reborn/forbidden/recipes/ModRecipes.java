@@ -56,8 +56,7 @@ public final class ModRecipes {
         crystalwells();
         ridingCrop();
         survivalRecipes();
-        ModBotanyWands.register();
-        com.reborn.forbidden.botania.ModBotaniaFlowers.registerRecipes();
+        com.reborn.forbidden.botania.BotaniaCompatibility.registerRecipes();
     }
 
     /** Original ore dict registrations (ForbiddenRecipes lines 35-36, 108). */

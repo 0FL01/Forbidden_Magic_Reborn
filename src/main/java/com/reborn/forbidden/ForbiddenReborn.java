@@ -69,9 +69,8 @@ public class ForbiddenReborn implements
 
         // Botania mystery flowers: subtile mapping must exist before any
         // special flower TE loads, same phase Botania registers its own.
-        com.reborn.forbidden.botania.ModBotaniaFlowers.registerSubtiles();
-        LOG.info("[FMR] botania mystery flowers registered (botania loaded={})",
-                net.minecraftforge.fml.common.Loader.isModLoaded("botania"));
+        boolean botania = com.reborn.forbidden.botania.BotaniaCompatibility.registerSubtiles();
+        LOG.info("[FMR] botania mystery flowers registered={}", botania);
 
         // Must be first: every later stage resolves DarkAspects.* statically.
         DarkAspects.initAspects();
